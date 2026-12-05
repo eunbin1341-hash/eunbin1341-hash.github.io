@@ -2,13 +2,13 @@
 import Icon from './Icon.astro';
 import { experiences } from '../data/experience';
 import { u } from '../lib/url';
-const items = [...experiences].sort((a, b) => a.start.localeCompare(b.start));
+const items = [...experiences].sort((a, b) => b.start.localeCompare(a.start)); // 최신순
 ---
 <section id="experience" class="section section--loose experience" aria-labelledby="exp-title">
   <div class="container grid">
     <header class="section-head" data-reveal>
       <h2 id="exp-title">세 곳의 현장에서 넓혀 온 기획의 범위</h2>
-      <p>영업 데이터 자동화에서 운영 어드민, B2B SaaS 제품 구조까지. 일한 곳은 달랐지만 반복되는 불편을 찾아 구조로 바꾼다는 점은 같았습니다.</p>
+      <p>B2B SaaS 제품 구조부터 운영 어드민, 영업 데이터 자동화까지. 일한 곳은 달랐지만 반복되는 불편을 찾아 구조로 바꾼다는 점은 같았습니다.</p>
     </header>
 
     <ol class="timeline">
@@ -21,7 +21,7 @@ const items = [...experiences].sort((a, b) => a.start.localeCompare(b.start));
           <div class="tl__body">
             <div class="tl__who">
               <div class="tl__name"><h3 class="tl__company">{x.company}</h3><span class="tl__en" lang="en">{x.companyEn}</span></div>
-              <p class="tl__role">{x.team}, {x.role}</p>
+              <p class="tl__role">{x.role}</p>
             </div>
             <p class="tl__growth">{x.growth}</p>
             <p class="tl__scope muted">{x.scope}</p>
@@ -64,7 +64,7 @@ const items = [...experiences].sort((a, b) => a.start.localeCompare(b.start));
   .tl__period { font-size: var(--text-sm); color: var(--color-ink-2); white-space: nowrap; }
   .tl__node { grid-column: 4; position: relative; }
   .tl__node span { position: absolute; left: 0; top: 2px; width: 21px; height: 21px; border-radius: 50%; background: var(--color-paper); border: 1.5px solid var(--color-ink); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-  .tl:last-child .tl__node span { background: var(--color-ink); }
+  .tl:first-child .tl__node span { background: var(--color-ink); }
   .tl:has(details[open]) .tl__node span { background: var(--color-accent); border-color: var(--color-accent); }
   .tl__body { grid-column: 5 / -1; display: grid; gap: var(--space-md); }
   .tl__who { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); }

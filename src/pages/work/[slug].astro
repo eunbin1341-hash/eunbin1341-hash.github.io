@@ -132,7 +132,7 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-kr dt { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 30ch; }
   .cs-kr__note { display: block; color: var(--color-muted); }
   .cs-kr dd { display: flex; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; }
-  .cs-kr__from { font-size: 1.125rem; color: var(--color-muted); text-decoration: line-through; text-decoration-color: var(--color-rule-strong); }
+  .cs-kr__from { font-size: 1.125rem; color: var(--color-muted); }
   .cs-kr__arrow { width: 18px; height: 18px; color: var(--color-muted); align-self: center; }
   .cs-kr__to { font-size: clamp(2rem, 2.6vw, 2.75rem); line-height: 1; color: var(--color-ink); font-weight: 700; letter-spacing: -0.02em; }
   .cs-kr__to .num { font-weight: 500; letter-spacing: -0.02em; }
@@ -151,7 +151,7 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
 
   .cs-content { grid-column: 3 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-gap-s); min-width: 0; }
   .cs-sec { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: var(--space-lg); align-content: start; scroll-margin-top: calc(var(--nav-h) + var(--space-lg)); }
-  .cs-sec { padding-top: var(--space-lg); border-top: 1px solid var(--color-ink); }
+  .cs-sec { padding-top: var(--space-xl); border-top: 1px solid var(--color-ink); }
   .cs-sec h2 { font-size: clamp(1.625rem, 1.5vw + 1rem, 2.25rem); line-height: 1.25; letter-spacing: -0.03em; max-width: 24ch; }
   .cs-flow { display: grid; gap: var(--space-xl); margin-top: var(--space-sm); max-width: 62rem; }
   .cs-take__list { display: grid; gap: var(--space-md); max-width: 62ch; }
@@ -208,10 +208,15 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   // 목차 현재 위치 표시
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
   const secs = links.map((l) => document.getElementById(l.dataset.toc!)).filter(Boolean) as HTMLElement[];
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) links.forEach((l) => (l.dataset.toc === e.target.id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
-    });
-  }, { rootMargin: '-35% 0px -60% 0px' });
-  secs.forEach((s) => io.observe(s));
+  // 화면 위에서 40% 지점을 지난 마지막 섹션을 현재 위치로 본다. 첫 섹션 전에는 아무것도 선택하지 않는다.
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.4;
+    let current: string | null = null;
+    secs.forEach((sec) => { if (sec.getBoundingClientRect().top <= line) current = sec.id; });
+    links.forEach((l) => (l.dataset.toc === current ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 </script>
