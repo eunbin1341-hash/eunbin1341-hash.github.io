@@ -28,8 +28,17 @@ const tabs = [...processSteps.map((s) => ({ id: s.id, ko: s.ko, en: s.en })), { 
           <li class="principle" data-reveal style={`--i:${i}`}>
             <span class="principle__n num">{String(i + 1).padStart(2, '0')}</span>
             <h4 class="principle__t">{pr.title}</h4>
+            <p class="principle__en" lang="en">{pr.en}</p>
             <p class="principle__b">{pr.body}</p>
-            <a class="link principle__src" href={u(`/work/${pr.source.slug}/`)}>{pr.source.label}에서</a>
+            <dl class="principle__ev">
+              {pr.evidence.map((e) => (
+                <div>
+                  <dt>{e.org}</dt>
+                  <dd>{e.slug ? <a class="principle__link" href={u(`/work/${e.slug}/`)}>{e.text}</a> : e.text}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="principle__q"><span class="b-mark" aria-hidden="true"></span>{pr.question}</p>
           </li>
         ))}
       </ol>
@@ -101,13 +110,23 @@ const tabs = [...processSteps.map((s) => ({ id: s.id, ko: s.ko, en: s.en })), { 
 
   .about__sub { font-size: var(--text-title); letter-spacing: -0.02em; }
   .about__principles { grid-column: 1 / -1; margin-top: var(--space-4xl); }
-  .principles { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); border-top: 1px solid var(--color-ink); }
-  .principle { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--space-sm); padding-top: var(--space-lg); padding-right: var(--space-lg); }
+  .principles { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; column-gap: var(--gap-columns); border-top: 1px solid var(--color-ink); }
+  .principle { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: var(--space-sm); padding-top: var(--space-lg); padding-right: var(--space-lg); }
   .principle + .principle { border-left: 1px solid var(--color-rule); padding-left: var(--space-lg); }
   .principle__n { font-size: var(--text-sm); color: var(--color-accent); }
-  .principle__t { font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; max-width: 16ch; }
+  .principle__t { font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; max-width: 18ch; }
   .principle__b { color: var(--color-ink-2); max-width: 36ch; }
-  .principle__src { justify-self: start; font-size: var(--text-sm); color: var(--color-muted); min-height: 32px; display: inline-flex; align-items: center; }
+  .principle__en { font-size: var(--text-sm); color: var(--color-muted); margin-top: calc(-1 * var(--space-2xs)); }
+  .principle__ev { display: grid; align-content: start; margin-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
+  .principle__ev > div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); font-size: 0.9375rem; line-height: 1.55; }
+  .principle__ev dt { font-weight: 700; color: var(--color-ink); }
+  .principle__ev dd { margin: 0; color: var(--color-ink-2); }
+  .principle__link { color: inherit; text-decoration: underline; text-decoration-color: var(--color-rule-strong); text-underline-offset: 0.2em; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+  .principle__link:hover { color: var(--color-ink); text-decoration-color: var(--color-accent); }
+  .principle__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .principle__link:active { opacity: 0.75; }
+  .principle__q { display: flex; gap: var(--space-sm); align-items: baseline; margin-top: var(--space-sm); font-weight: 700; color: var(--color-ink); line-height: 1.5; }
+  .b-mark { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); transform: translateY(-1px); }
 
   .about__process { grid-column: 1 / -1; margin-top: var(--space-4xl); }
   .process__intro { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-lg); flex-wrap: wrap; }
@@ -173,6 +192,7 @@ const tabs = [...processSteps.map((s) => ({ id: s.id, ko: s.ko, en: s.en })), { 
     .about__photo { grid-column: 1 / span 4; margin-top: var(--space-2xl); }
     .about__principles, .about__process { margin-top: var(--space-3xl); }
     .principles { grid-template-columns: minmax(0, 1fr); }
+    .principle { grid-row: auto; grid-template-rows: none; }
     .principle, .principle + .principle { border-left: 0; padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule); }
     .process__panel { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
     .process__hd, .process__summary, .evidence, .impact { grid-column: 1; grid-row: auto; }

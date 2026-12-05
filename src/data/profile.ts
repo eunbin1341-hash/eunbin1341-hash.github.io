@@ -44,21 +44,47 @@ export const philosophy = {
 };
 
 // About: 지향하는 제품 기획 (각 프로젝트의 Lessons, Take-away 원문에서)
-export const principles = [
+// 제가 지향하는 기획: eva가 직접 정한 3가지 원칙 (2026-12-05). 사례는 eva가 준 내용 기준, 고위드 사례는 제외.
+export type Principle = {
+  title: string;
+  en: string;
+  body: string;
+  evidence: { org: string; text: string; slug?: string }[];
+  question: string;
+};
+
+export const principles: Principle[] = [
   {
-    title: '요청된 기능과 해결할 문제는 다릅니다',
-    body: '고객은 복사를 요청했지만 반복의 원인은 구조에 있었습니다. 요청을 그대로 받아 적기 전에 그 요청이 나온 배경을 WHY로 묻습니다.',
-    source: { label: 'Project 01', slug: 'review-cycle' },
+    title: '요청보다 문제의 본질을 먼저 파악합니다',
+    en: 'Solve the Root Problem, Not the Surface Request',
+    body: '요청받은 기능을 그대로 만들기 전에, 그 요청이 왜 나왔는지와 실제로 풀어야 할 문제가 무엇인지 먼저 확인합니다.',
+    evidence: [
+      { org: '디웨일', text: '목표 복사 요청의 원인을 사이클 하나에 리뷰 하나뿐인 구조로 보고 회차 구조 제안', slug: 'review-cycle' },
+      { org: '뱅크샐러드', text: '제휴사에 데이터를 더 주기보다 필요한 지표만 안전하게 공유하는 방식으로 해결' },
+      { org: '링커리어', text: '중복 캐시 발행의 차단 시점을 비용이 생기기 전인 가입 단계로 앞당김' },
+    ],
+    question: '문제가 생기는 구조 자체를 바꿀 수 있는가?',
   },
   {
-    title: '기준이 없다면 쓸 사람에게 먼저 묻습니다',
-    body: '직접 만들기보다 사용할 사람에게 필요한 것을 먼저 모으고, 거기서부터 역방향으로 설계합니다.',
-    source: { label: 'Project 02', slug: 'cms-admin' },
+    title: '더 적은 비용과 복잡도로 지속 가능한 해결책을 찾습니다',
+    en: 'Design for Efficiency & Scalability',
+    body: '당장의 불편을 없애는 데서 멈추지 않고, 반복해서 쓸 수 있고 운영 부담까지 줄이는 구조를 고릅니다.',
+    evidence: [
+      { org: '링커리어', text: '750건 이상의 수작업 일정 등록을 엑셀 일괄 업로드 CMS로 전환', slug: 'cms-admin' },
+      { org: '디웨일', text: '한 고객사의 분기 평가가 아니라 고객사마다 평가 주기를 정하는 회차 구조로 설계', slug: 'review-cycle' },
+      { org: '세일즈포스', text: '반복 데이터 수집을 자동화하고, 다른 팀도 쓰도록 매뉴얼과 교육까지 진행' },
+    ],
+    question: '반복되는 문제를 줄이고 다른 상황에도 확장할 수 있는가?',
   },
   {
-    title: '개발 구조를 알아야 실현 가능한 스펙이 나옵니다',
-    body: '직접 만들어 보며 체감했습니다. 그래서 기능명세에 개발단 확인 필요 사항을 따로 두고, 기술 검증을 설계 초기에 함께 합니다.',
-    source: { label: 'Project 03', slug: 'review-studio' },
+    title: '실제 사용자와 현장의 변화로 이어지게 합니다',
+    en: 'Turn Insights into Real Impact',
+    body: '기획서와 화면은 결과가 아니라 과정입니다. 사용자가 편해졌는지, 운영 업무가 줄었는지, 비즈니스에 변화가 생겼는지로 결과를 봅니다.',
+    evidence: [
+      { org: '링커리어', text: '사용성 테스트로 개선안 12건을 도출해 실제 UX 개선으로 연결' },
+      { org: '뱅크샐러드', text: '랜딩 화면에서 사용자가 이전에 고른 콘텐츠의 맥락을 이어가도록 개선안 제안' },
+    ],
+    question: '만든 것이 실제 사용자와 현장의 변화로 이어졌는가?',
   },
 ];
 
