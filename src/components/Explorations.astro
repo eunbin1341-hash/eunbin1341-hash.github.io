@@ -35,7 +35,8 @@ import { u } from '../lib/url';
 </section>
 
 <style>
-  .explore { margin-top: var(--section-gap-l); padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+  .explore { padding-block: var(--section-gap-l); }
+  @media (max-width: 60rem) { .explore { padding-block: var(--section-gap-s); } }
   .explore__head { grid-column: 1 / span 6; display: grid; gap: var(--space-sm); margin-bottom: var(--space-2xl); }
   .explore__head h2 { font-size: clamp(1.625rem, 1.4vw + 1rem, 2.25rem); line-height: 1.2; }
   .explore__head p { color: var(--color-ink-2); max-width: 46ch; }

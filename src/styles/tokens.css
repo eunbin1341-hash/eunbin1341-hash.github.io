@@ -13,8 +13,8 @@
   --color-rule: oklch(87% 0.006 250); --color-rule-strong: oklch(72% 0.008 250);
   --color-accent: oklch(57% 0.205 27); --color-accent-ink: oklch(98.5% 0.005 27); --color-focus: oklch(56% 0.21 27);
   --color-accent-soft: oklch(94% 0.03 27);
-  /* dark band (contact): derived, never inverted */
-  --color-night: oklch(19% 0.012 255); --color-night-2: oklch(25% 0.012 255); --color-night-ink: oklch(95% 0.005 250); --color-night-muted: oklch(74% 0.01 250); --color-night-rule: oklch(34% 0.012 255); --color-night-accent: oklch(68% 0.18 27);
+  /* dark bands (about, work, contact): derived, never inverted */
+  --color-night: oklch(19% 0.012 255); --color-night-2: oklch(25% 0.012 255); --color-night-ink: oklch(95% 0.005 250); --color-night-muted: oklch(74% 0.01 250); --color-night-rule: oklch(34% 0.012 255); --color-night-accent: oklch(68% 0.18 27); --color-night-3: oklch(30% 0.012 255); --color-night-ink-2: oklch(84% 0.008 250); --color-night-rule-strong: oklch(46% 0.012 255); --color-night-accent-soft: oklch(30% 0.06 27);
   --font-display: "Pretendard Variable", "Pretendard", ui-sans-serif, system-ui, sans-serif; --font-body: "Pretendard Variable", "Pretendard", ui-sans-serif, system-ui, sans-serif; --font-outlier: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
   --radius-card: 2px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.035em;

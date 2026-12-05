@@ -36,7 +36,7 @@ const { blocks } = Astro.props;
     );
     case 'table': return (
       <div class="b-wide b-table-wrap">
-        <table class="b-table">
+        <table class:list={['b-table', { 'b-table--two': b.head.length === 2 }]}>
           <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
           <tbody>{b.rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
         </table>
@@ -140,9 +140,13 @@ const { blocks } = Astro.props;
   .b-table thead th { font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); border-bottom-color: var(--color-ink); white-space: nowrap; }
   .b-table tbody th { font-weight: 600; color: var(--color-ink); min-width: 10rem; }
   .b-table td { color: var(--color-ink-2); }
+  .b-table--two { width: auto; min-width: min(100%, 32rem); }
+  .b-table--two tbody th { padding-right: var(--space-2xl); }
 
   .b-figure__grid { display: grid; gap: var(--space-md); }
-  .b-figure--two .b-figure__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .b-figure--two .b-figure__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b-figure--two .b-zoom { aspect-ratio: 16 / 10; }
+  .b-figure--two .b-zoom img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
   .b-zoom { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); cursor: zoom-in; overflow: hidden; }
   .b-zoom img { width: 100%; height: auto; }
   .b-zoom__hint { position: absolute; right: var(--space-sm); bottom: var(--space-sm); display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-card); background: var(--color-ink); color: var(--color-paper); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }

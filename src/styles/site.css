@@ -36,6 +36,19 @@ strong { font-weight: 600; }
 .section-head p { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 46ch; }
 @media (max-width: 60rem) { .section-head { grid-column: 1 / -1; margin-bottom: var(--space-2xl); } }
 
+/* ── Bands: light and dark sections alternate, so the colour change is the divider.
+   A dark band re-points the paper and ink tokens; every child follows without its own dark rules. */
+.band { padding-block: var(--section-gap-l); }
+.band--dark {
+  --color-paper: var(--color-night); --color-paper-2: var(--color-night-2); --color-paper-3: var(--color-night-3);
+  --color-ink: var(--color-night-ink); --color-ink-2: var(--color-night-ink-2); --color-muted: var(--color-night-muted);
+  --color-rule: var(--color-night-rule); --color-rule-strong: var(--color-night-rule-strong);
+  --color-accent: var(--color-night-accent); --color-focus: var(--color-night-accent); --color-accent-soft: var(--color-night-accent-soft); --color-accent-ink: var(--color-night);
+  background: var(--color-paper); color: var(--color-ink); color-scheme: dark;
+}
+.band--dark ::selection { background: var(--color-night-accent); color: var(--color-night); }
+@media (max-width: 60rem) { .band { padding-block: var(--section-gap-s); } }
+
 .lead { font-size: var(--text-lead); line-height: 1.6; color: var(--color-ink-2); max-width: 60ch; }
 
 /* ── Controls ─────────────────────────────────────────── */
@@ -69,7 +82,7 @@ strong { font-weight: 600; }
 /* ── Figures from the PDF ─────────────────────────────── */
 .shot { border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); overflow: hidden; }
 .shot img { width: 100%; height: auto; }
-.caption { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.5; margin-top: var(--space-sm); max-width: 70ch; }
+.caption { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.5; margin-top: var(--space-sm); max-width: 62rem; }
 
 /* ── Diagram shared language ──────────────────────────── */
 .dg { --node: 10px; font-size: var(--text-sm); line-height: 1.4; color: var(--color-ink-2); }

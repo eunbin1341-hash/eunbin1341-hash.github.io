@@ -4,7 +4,7 @@ import { experiences } from '../data/experience';
 import { u } from '../lib/url';
 const items = [...experiences].sort((a, b) => b.start.localeCompare(a.start)); // 최신순
 ---
-<section id="experience" class="section section--loose experience" aria-labelledby="exp-title">
+<section id="experience" class="section band experience" aria-labelledby="exp-title">
   <div class="container grid">
     <header class="section-head" data-reveal>
       <h2 id="exp-title">세 곳의 현장에서 넓혀 온 기획의 범위</h2>
@@ -55,6 +55,8 @@ const items = [...experiences].sort((a, b) => b.start.localeCompare(a.start)); /
 </section>
 
 <style>
+  /* 마지막 경력의 아래 여백이 밴드 여백과 겹치지 않게 */
+  .experience { padding-bottom: var(--space-3xl); }
   .timeline { grid-column: 1 / -1; position: relative; }
   .tl { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; position: relative; padding-bottom: var(--space-3xl); }
   .timeline { display: grid; grid-template-columns: var(--col-12); column-gap: var(--gap-columns); }
@@ -106,6 +108,7 @@ const items = [...experiences].sort((a, b) => b.start.localeCompare(a.start)); /
   @media (max-width: 75rem) { .tl__groups { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 60rem) {
     .timeline { grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--space-md); }
+    .experience { padding-bottom: var(--space-xl); }
     .timeline::before { left: 10px; }
     .tl { grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--space-md); padding-bottom: var(--space-2xl); }
     .tl__node { grid-column: 1; grid-row: 1 / span 2; }
