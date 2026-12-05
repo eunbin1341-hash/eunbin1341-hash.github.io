@@ -81,7 +81,7 @@ strong { font-weight: 600; }
 /* ── Figures from the PDF ─────────────────────────────── */
 .shot { border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); overflow: hidden; }
 .shot img { width: 100%; height: auto; }
-.caption { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.5; margin-top: var(--space-sm); max-width: 62rem; }
+.caption { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.5; margin-top: var(--space-sm); }
 
 /* ── Diagram shared language ──────────────────────────── */
 .dg { --node: 10px; font-size: var(--text-sm); line-height: 1.4; color: var(--color-ink-2); }

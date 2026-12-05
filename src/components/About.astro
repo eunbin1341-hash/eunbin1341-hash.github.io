@@ -47,10 +47,10 @@ const photo = profile.photo;
   .principle { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-sm); padding-top: var(--space-lg); padding-right: var(--space-lg); }
   .principle + .principle { border-left: 1px solid var(--color-rule); padding-left: var(--space-lg); }
   .principle__n { font-size: var(--text-sm); color: var(--color-accent); }
-  .principle__t { font-size: 1.25rem; line-height: 1.35; letter-spacing: var(--tracking-head); max-width: 18ch; }
-  .principle__b { color: var(--color-ink-2); max-width: 36ch; }
+  .principle__t { font-size: 1.25rem; line-height: 1.35; letter-spacing: var(--tracking-head); text-wrap: balance; }
+  .principle__b { color: var(--color-ink-2); text-wrap: pretty; }
   .principle__en { font-size: var(--text-sm); color: var(--color-muted); margin-top: calc(-1 * var(--space-2xs)); }
-  .principle__q { display: flex; gap: var(--space-sm); align-items: baseline; margin-top: var(--space-sm); font-weight: 600; color: var(--color-ink); line-height: 1.5; }
+  .principle__q { display: flex; gap: var(--space-sm); align-items: baseline; margin-top: var(--space-sm); font-weight: 600; color: var(--color-ink); line-height: 1.5; text-wrap: pretty; }
   .b-mark { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); transform: translateY(-1px); }
 
   @media (max-width: 75rem) {
