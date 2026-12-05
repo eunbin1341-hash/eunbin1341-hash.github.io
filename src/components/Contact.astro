@@ -42,12 +42,12 @@ import { profile, closing } from '../data/profile';
   .contact ::selection { background: var(--color-night-accent); color: var(--color-night); }
   .contact__msg { grid-column: 1 / span 7; display: grid; gap: var(--space-lg); align-content: start; }
   .contact__sign { font-size: var(--text-sm); color: var(--color-night-muted); padding-top: var(--space-md); border-top: 1px solid var(--color-night-rule); max-width: 44ch; }
-  .contact__title { font-size: var(--text-display-s); line-height: 1.08; letter-spacing: -0.035em; color: var(--color-night-ink); max-width: 14ch; }
+  .contact__title { font-size: var(--text-display-s); line-height: 1.08; letter-spacing: var(--tracking-display); color: var(--color-night-ink); max-width: 14ch; }
   .contact__line { font-size: var(--text-lead); line-height: 1.65; color: var(--color-night-muted); max-width: 44ch; }
   .contact__line:first-of-type { color: var(--color-night-ink); }
   .contact__card { grid-column: 8 / -1; align-self: end; display: grid; gap: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--color-night-ink); }
   .contact__label { font-size: var(--text-sm); color: var(--color-night-muted); }
-  .contact__email { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.125rem, 0.9vw + 0.8rem, 1.625rem); font-weight: 700; letter-spacing: -0.02em; color: var(--color-night-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--color-night-rule); white-space: nowrap; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+  .contact__email { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.125rem, 0.9vw + 0.8rem, 1.625rem); font-weight: 700; letter-spacing: var(--tracking-head); color: var(--color-night-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--color-night-rule); white-space: nowrap; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
   .contact__email:hover { color: var(--color-night-accent); text-decoration-color: currentColor; }
   .contact__email:focus-visible, .cbtn:focus-visible, .contact__top:focus-visible, .contact__phone a:focus-visible { outline: 2px solid var(--color-night-accent); outline-offset: 3px; }
   .contact__email:active { opacity: 0.8; }

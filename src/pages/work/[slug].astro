@@ -116,9 +116,9 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-back:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .cs-back:active { opacity: 0.75; }
 
-  .cs-idx { grid-column: 1 / span 2; margin-top: var(--space-2xl); font-size: clamp(4rem, 8vw, 8.5rem); line-height: 0.9; color: var(--color-accent); letter-spacing: -0.06em; }
+  .cs-idx { grid-column: 1 / span 2; margin-top: var(--space-2xl); font-size: clamp(4rem, 8vw, 8.5rem); line-height: 0.9; color: var(--color-accent); letter-spacing: var(--tracking-display); }
   .cs-title { grid-column: 3 / span 7; margin-top: var(--space-2xl); display: grid; gap: var(--space-md); align-content: start; }
-    .cs-title h1 { font-size: var(--text-display-s); line-height: 1.08; letter-spacing: -0.035em; max-width: 16ch; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+    .cs-title h1 { font-size: var(--text-display-s); line-height: 1.08; letter-spacing: var(--tracking-display); max-width: 16ch; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
   .cs-sum { font-size: var(--text-lead); line-height: 1.6; color: var(--color-ink-2); max-width: 46ch; }
   .cs-live { justify-self: start; margin-top: var(--space-sm); }
   .cs-meta { grid-column: 10 / -1; margin-top: var(--space-2xl); align-self: start; display: grid; border-top: 1px solid var(--color-ink); }
@@ -134,8 +134,8 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-kr dd { display: flex; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; }
   .cs-kr__from { font-size: 1.125rem; color: var(--color-muted); }
   .cs-kr__arrow { width: 18px; height: 18px; color: var(--color-muted); align-self: center; }
-  .cs-kr__to { font-size: clamp(2rem, 2.6vw, 2.75rem); line-height: 1; color: var(--color-ink); font-weight: 600; letter-spacing: -0.02em; }
-  .cs-kr__to .num { font-weight: 400; letter-spacing: -0.02em; }
+  .cs-kr__to { font-size: clamp(2rem, 2.6vw, 2.75rem); line-height: 1; color: var(--color-ink); font-weight: 600; letter-spacing: var(--tracking-head); }
+  .cs-kr__to .num { font-weight: 400; letter-spacing: var(--tracking-head); }
   .cs-kr:first-child .cs-kr__to { color: var(--color-accent); }
 
   .cs-body { margin-top: var(--space-4xl); }
@@ -152,10 +152,12 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-content { grid-column: 3 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-gap-s); min-width: 0; }
   .cs-sec { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 62rem; gap: var(--space-lg); align-content: start; scroll-margin-top: calc(var(--nav-h) + var(--space-lg)); }
   .cs-sec { padding-top: var(--space-xl); border-top: 1px solid var(--color-ink); }
-  .cs-sec h2 { font-size: clamp(1.625rem, 1.5vw + 1rem, 2.25rem); line-height: 1.25; letter-spacing: -0.03em; max-width: 24ch; }
+  .cs-sec h2 { font-size: clamp(1.625rem, 1.5vw + 1rem, 2.25rem); line-height: 1.25; letter-spacing: var(--tracking-display); max-width: 30ch; }
   .cs-flow { display: grid; gap: var(--space-xl); margin-top: var(--space-sm); max-width: 62rem; }
+  /* 데스크톱 기준: 본문 18px, 세로 리듬도 그에 맞춰 */
+  @media (min-width: 60rem) { .cs-sec { --text-md: 1.125rem; } }
   .cs-take__list { display: grid; gap: var(--space-lg); }
-  .cs-take__list li { font-size: 1.125rem; line-height: 1.8; color: var(--color-ink); }
+  .cs-take__list li { font-size: var(--text-lead); line-height: 1.75; color: var(--color-ink); }
 
   .cs-next { margin-top: var(--section-gap); border-top: 1px solid var(--color-ink); }
   .cs-next__link { grid-column: span 6; display: grid; gap: var(--space-sm); padding-block: var(--space-2xl); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); transition: background-color var(--dur-short) var(--ease-out); }
@@ -165,7 +167,7 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-next__link:active { background: var(--color-paper-3); }
   .cs-next__dir { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
   .cs-next__dir :global(svg) { width: 16px; height: 16px; }
-  .cs-next__t { display: flex; gap: var(--space-md); align-items: baseline; font-size: clamp(1.375rem, 1.4vw + 0.9rem, 2.25rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+  .cs-next__t { display: flex; gap: var(--space-md); align-items: baseline; font-size: clamp(1.375rem, 1.4vw + 0.9rem, 2.25rem); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1.2; }
   .cs-next__t .num { font-size: 0.55em; color: var(--color-accent); font-weight: 400; }
   .cs-next__link:hover .cs-next__t { color: var(--color-ink); }
 

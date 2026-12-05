@@ -12,7 +12,7 @@ export const profile = {
   heroLine: '사용자가 반복하는 일을 찾아, 구조로 없앱니다.',
 
   // 연락처 (원본 PDF 기준)
-  email: 'dmsqls2115@naver.com',
+  email: 'pyo.eunbin0@gmail.com',
   phone: '', // 공개 저장소라 비워 둠. 노출하려면 번호를 넣고 showPhone을 true로
   // 공개 웹사이트에 전화번호를 노출하지 않으려면 false로 바꾸세요.
   showPhone: false,

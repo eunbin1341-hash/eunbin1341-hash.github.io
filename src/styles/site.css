@@ -10,7 +10,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--space-lg)); -webkit-text-size-adjust: 100%; }
 body { font-size: var(--text-md); line-height: 1.65; word-break: keep-all; overflow-wrap: break-word; }
 :lang(ko) body { letter-spacing: -0.005em; }
-h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; color: var(--color-ink); }
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1.2; color: var(--color-ink); }
 h4 { margin: 0; font-family: var(--font-display); }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 figure { margin: 0; }

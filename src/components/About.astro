@@ -41,13 +41,13 @@ const photo = profile.photo;
   .about__photo { grid-column: 9 / -1; align-self: start; }
   .about__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); filter: saturate(0.85); }
 
-  .about__sub { font-size: var(--text-title); letter-spacing: -0.02em; }
+  .about__sub { font-size: var(--text-title); letter-spacing: var(--tracking-head); }
   .about__principles { grid-column: 1 / -1; margin-top: var(--space-4xl); }
   .principles { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; column-gap: var(--gap-columns); border-top: 1px solid var(--color-ink); }
   .principle { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-sm); padding-top: var(--space-lg); padding-right: var(--space-lg); }
   .principle + .principle { border-left: 1px solid var(--color-rule); padding-left: var(--space-lg); }
   .principle__n { font-size: var(--text-sm); color: var(--color-accent); }
-  .principle__t { font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; max-width: 18ch; }
+  .principle__t { font-size: 1.25rem; line-height: 1.35; letter-spacing: var(--tracking-head); max-width: 18ch; }
   .principle__b { color: var(--color-ink-2); max-width: 36ch; }
   .principle__en { font-size: var(--text-sm); color: var(--color-muted); margin-top: calc(-1 * var(--space-2xs)); }
   .principle__q { display: flex; gap: var(--space-sm); align-items: baseline; margin-top: var(--space-sm); font-weight: 600; color: var(--color-ink); line-height: 1.5; }
