@@ -157,8 +157,10 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-flow { display: grid; gap: var(--space-xl); margin-top: var(--space-sm); max-width: 62rem; }
   /* 데스크톱 기준: 본문 18px, 세로 리듬도 그에 맞춰 */
   @media (min-width: 60rem) { .cs-sec { --text-md: 1.125rem; } }
-  .cs-take__list { display: grid; gap: var(--space-lg); }
-  .cs-take__list li { font-size: var(--text-lead); line-height: 1.75; color: var(--color-ink); }
+  /* 본문 목록(.b-list)과 같은 규격: 같은 크기, 행간, 색, 점 불렛 */
+  .cs-take__list { display: grid; gap: var(--space-sm); }
+  .cs-take__list li { position: relative; padding-left: var(--space-lg); font-size: var(--text-md); line-height: 1.6; color: var(--color-ink-2); text-wrap: pretty; }
+  .cs-take__list li::before { content: ""; position: absolute; left: 2px; top: calc(0.8em - 2px); width: 5px; height: 5px; border-radius: 50%; background: var(--color-ink); }
 
   .cs-next { margin-top: var(--section-gap); border-top: 1px solid var(--color-ink); }
   .cs-next__link { grid-column: span 6; display: grid; gap: var(--space-sm); padding-block: var(--space-2xl); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); transition: background-color var(--dur-short) var(--ease-out); }
