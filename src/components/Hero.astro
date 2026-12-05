@@ -1,5 +1,4 @@
 ---
-import Ledger from './Ledger.astro';
 import { profile } from '../data/profile';
 ---
 <section class="hero" aria-labelledby="hero-title">
@@ -21,9 +20,6 @@ import { profile } from '../data/profile';
       </div>
     </div>
 
-    <div class="hero__ledger">
-      <Ledger />
-    </div>
 
   </div>
 </section>
@@ -36,22 +32,18 @@ import { profile } from '../data/profile';
   .hero__by-motto { margin-left: auto; }
   .hero__title { grid-column: 1 / -1; margin-top: var(--space-2xl); font-size: var(--text-display); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; max-width: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
   .hero__title span { display: block; }
-  .hero__copy { grid-column: 1 / span 5; margin-top: var(--space-3xl); display: grid; align-content: start; gap: var(--space-xl); }
-  .hero__line { font-size: var(--text-lead); line-height: 1.55; color: var(--color-ink-2); max-width: 28ch; }
+  .hero__copy { grid-column: 1 / span 6; margin-top: var(--space-2xl); display: grid; align-content: start; gap: var(--space-xl); }
+  .hero__line { font-size: var(--text-lead); line-height: 1.55; color: var(--color-ink-2); }
   .hero__actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-lg); }
   .hero__contact { font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
-  .hero__ledger { grid-column: 7 / -1; margin-top: var(--space-3xl); }
 
   @media (max-width: 75rem) {
-    .hero__copy { grid-column: 1 / span 5; }
-    .hero__ledger { grid-column: 6 / -1; }
-  }
+    }
   @media (max-width: 60rem) {
     .hero { padding-block: var(--space-xl) var(--space-3xl); }
     .hero__by-motto { margin-left: 0; }
     .hero__title { margin-top: var(--space-xl); }
-    .hero__copy, .hero__ledger { grid-column: 1 / -1; }
+    .hero__copy { grid-column: 1 / -1; }
     .hero__copy { margin-top: var(--space-xl); }
-    .hero__ledger { margin-top: var(--space-2xl); }
-    }
+      }
 </style>
