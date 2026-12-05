@@ -1,44 +1,54 @@
 ---
 // P03 배경: 기획서 작성 → 검수와 수정 반복(평균 3회) → AI 사전 검수
+// 단계마다 아이콘 하나. 반복 칸은 '평균 3회'를 점 세 개로 센다.
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
-const steps = [
-  { t: '기획서 작성', kind: 'plain' },
-  { t: '검수와 수정 반복', sub: '평균 3회', kind: 'loop' },
-  { t: 'AI 사전 검수', sub: '리뷰 전에 스스로 보완', kind: 'key' },
-];
 ---
 <div class:list={['dg rp diagram', { 'dg-well': !compact }]} role="img" aria-label="기획서를 작성하면 검수와 수정이 평균 3회 반복되던 흐름을, 리뷰 전에 스스로 보완하는 AI 사전 검수로 해결">
   <ol class="rp__flow">
-    {steps.map((s, i) => (
-      <>
-        {i > 0 && (
-          <li class="rp__arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-          </li>
-        )}
-        <li class:list={['rp__n', `rp__n--${s.kind}`]}>
-          {s.kind === 'loop' && <svg class="rp__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M31 14a12 12 0 1 0 2 9" /><path d="M33 7v8h-8" /></svg>}
-          <span class="rp__t">{s.t}</span>
-          {s.sub && <span class="rp__sub">{s.sub}</span>}
-        </li>
-      </>
-    ))}
+    <li class="rp__n">
+      <span class="rp__ic" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M9 4h10l6 6v18H9z" /><path d="M19 4v6h6" /><path d="M13 16h8M13 20h8M13 24h5" /></svg>
+      </span>
+      <span class="rp__t">기획서 작성</span>
+    </li>
+    <li class="rp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg></li>
+    <li class="rp__n rp__n--loop">
+      <span class="rp__ic" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M25 11a10 10 0 1 0 1.6 7.5" /><path d="M26 4v7h-7" /></svg>
+      </span>
+      <span class="rp__t">검수와 수정 반복</span>
+      <span class="rp__count" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span>
+      <span class="rp__sub">평균 3회</span>
+    </li>
+    <li class="rp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg></li>
+    <li class="rp__n rp__n--key">
+      <span class="rp__ic" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8" /><path d="M20 20l7 7" /><path d="M10.5 14l2.5 2.5 4.5-5" /></svg>
+      </span>
+      <span class="rp__t">AI 사전 검수</span>
+      <span class="rp__sub">리뷰 전에 스스로 보완</span>
+    </li>
   </ol>
 </div>
 <style>
   .rp__flow { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); align-items: stretch; gap: var(--space-sm); }
   .rp__arrow { display: grid; place-items: center; }
   .rp__arrow svg { width: 20px; height: 20px; fill: none; stroke: var(--color-muted); stroke-width: 1.75; }
-  .rp__n { display: grid; align-content: center; justify-items: start; gap: var(--space-2xs); min-height: 112px; padding: var(--space-md); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); background: var(--color-paper); }
-  .rp__t { font-weight: 700; font-size: var(--text-md); line-height: 1.4; color: var(--color-ink); }
-  .rp__sub { font-size: var(--text-sm); line-height: 1.4; color: var(--color-ink-2); }
-  .rp__icon { width: 22px; height: 22px; fill: none; stroke: var(--color-ink); stroke-width: 2.6; margin-bottom: var(--space-2xs); }
+  .rp__n { display: grid; align-content: center; justify-items: center; text-align: center; gap: var(--space-xs); min-height: 168px; padding: var(--space-lg) var(--space-sm); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); background: var(--color-paper); }
+  .rp__ic { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--color-paper-2); margin-bottom: var(--space-2xs); }
+  .rp__ic svg { width: 28px; height: 28px; fill: none; stroke: var(--color-ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .rp__t { font-weight: 700; font-size: var(--text-md); line-height: 1.4; color: var(--color-ink); word-break: keep-all; }
+  .rp__sub { font-size: var(--text-sm); line-height: 1.4; color: var(--color-ink-2); word-break: keep-all; }
+  .rp__count { display: flex; gap: var(--space-2xs); }
+  .rp__count i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--color-rule-strong); font-style: normal; font-size: 0.6875rem; font-weight: 600; color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
   .rp__n--key { background: var(--color-accent-text); border-color: var(--color-accent-text); }
+  .rp__n--key .rp__ic { background: var(--color-accent-ink); }
+  .rp__n--key .rp__ic svg { stroke: var(--color-accent-text); }
   .rp__n--key .rp__t, .rp__n--key .rp__sub { color: var(--color-accent-ink); }
   @media (max-width: 40rem) {
     .rp__flow { grid-template-columns: minmax(0, 1fr); }
     .rp__arrow svg { transform: rotate(90deg); }
-    .rp__n { min-height: 64px; }
+    .rp__n { min-height: 0; padding: var(--space-md); }
   }
 </style>
