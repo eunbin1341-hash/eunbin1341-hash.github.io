@@ -44,12 +44,11 @@ export const philosophy = {
 };
 
 // About: 지향하는 제품 기획 (각 프로젝트의 Lessons, Take-away 원문에서)
-// 제가 지향하는 기획: eva가 직접 정한 3가지 원칙 (2026-12-05). 사례는 eva가 준 내용 기준, 고위드 사례는 제외.
+// 제가 지향하는 기획: eva가 직접 정한 3가지 원칙 (2026-12-05). 회사별 사례는 텍스트가 많아 제외(eva 요청).
 export type Principle = {
   title: string;
   en: string;
   body: string;
-  evidence: { org: string; text: string; slug?: string }[];
   question: string;
 };
 
@@ -58,32 +57,18 @@ export const principles: Principle[] = [
     title: '요청보다 문제의 본질을 먼저 파악합니다',
     en: 'Solve the Root Problem, Not the Surface Request',
     body: '요청받은 기능을 그대로 만들기 전에, 그 요청이 왜 나왔는지와 실제로 풀어야 할 문제가 무엇인지 먼저 확인합니다.',
-    evidence: [
-      { org: '디웨일', text: '목표 복사 요청의 원인을 사이클 하나에 리뷰 하나뿐인 구조로 보고 회차 구조 제안', slug: 'review-cycle' },
-      { org: '뱅크샐러드', text: '제휴사에 데이터를 더 주기보다 필요한 지표만 안전하게 공유하는 방식으로 해결' },
-      { org: '링커리어', text: '중복 캐시 발행의 차단 시점을 비용이 생기기 전인 가입 단계로 앞당김' },
-    ],
     question: '문제가 생기는 구조 자체를 바꿀 수 있는가?',
   },
   {
     title: '더 적은 비용과 복잡도로 지속 가능한 해결책을 찾습니다',
     en: 'Design for Efficiency & Scalability',
     body: '당장의 불편을 없애는 데서 멈추지 않고, 반복해서 쓸 수 있고 운영 부담까지 줄이는 구조를 고릅니다.',
-    evidence: [
-      { org: '링커리어', text: '750건 이상의 수작업 일정 등록을 엑셀 일괄 업로드 CMS로 전환', slug: 'cms-admin' },
-      { org: '디웨일', text: '한 고객사의 분기 평가가 아니라 고객사마다 평가 주기를 정하는 회차 구조로 설계', slug: 'review-cycle' },
-      { org: '세일즈포스', text: '반복 데이터 수집을 자동화하고, 다른 팀도 쓰도록 매뉴얼과 교육까지 진행' },
-    ],
     question: '반복되는 문제를 줄이고 다른 상황에도 확장할 수 있는가?',
   },
   {
     title: '실제 사용자와 현장의 변화로 이어지게 합니다',
     en: 'Turn Insights into Real Impact',
     body: '기획서와 화면은 결과가 아니라 과정입니다. 사용자가 편해졌는지, 운영 업무가 줄었는지, 비즈니스에 변화가 생겼는지로 결과를 봅니다.',
-    evidence: [
-      { org: '링커리어', text: '사용성 테스트로 개선안 12건을 도출해 실제 UX 개선으로 연결' },
-      { org: '뱅크샐러드', text: '랜딩 화면에서 사용자가 이전에 고른 콘텐츠의 맥락을 이어가도록 개선안 제안' },
-    ],
     question: '만든 것이 실제 사용자와 현장의 변화로 이어졌는가?',
   },
 ];
