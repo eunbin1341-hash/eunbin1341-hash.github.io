@@ -1,29 +1,63 @@
 ---
 // P02 문제: 단건 등록 시 750건 → 일괄 등록 시 15회
+// 각 항은 "무엇인지(라벨)"를 위에, "숫자+단위"를 한 덩어리로 아래에 둔다.
+const rows = [
+  {
+    name: '단건 등록',
+    terms: [
+      { label: '캘린더', v: '50', unit: '개' },
+      { op: '×' },
+      { label: '캘린더별 일정', v: '15', unit: '개' },
+      { op: '=' },
+      { label: '하나씩 직접 입력', v: '750', unit: '건', res: 'before' },
+    ],
+  },
+  {
+    name: '일괄 등록',
+    terms: [
+      { label: '전체 일정', v: '750', unit: '건' },
+      { op: '÷' },
+      { label: '시트 1회 최대', v: '50', unit: '건' },
+      { op: '=' },
+      { label: '시트 업로드', v: '15', unit: '회', res: 'after' },
+    ],
+  },
+];
 ---
-<div class="dg bm diagram" role="img" aria-label="캘린더 50개 곱하기 일정 15개는 단건 등록 750건. 일괄 등록은 1회 최대 50건씩 15회 업로드">
-  <div class="bm__eq bm__before">
-    <span class="bm__term"><span class="num bm__v">50</span><span class="dg-label">캘린더</span></span>
-    <span class="bm__op" aria-hidden="true">×</span>
-    <span class="bm__term"><span class="num bm__v">15</span><span class="dg-label">일정</span></span>
-    <span class="bm__op" aria-hidden="true">=</span>
-    <span class="bm__term bm__res"><span class="num bm__v">750</span><span class="dg-label">건 단건 수작업</span></span>
-  </div>
-  <div class="bm__eq bm__after">
-    <span class="bm__term"><span class="num bm__v">750</span><span class="dg-label">건</span></span>
-    <span class="bm__op" aria-hidden="true">÷</span>
-    <span class="bm__term"><span class="num bm__v">50</span><span class="dg-label">건 (1회 최대)</span></span>
-    <span class="bm__op" aria-hidden="true">=</span>
-    <span class="bm__term bm__res"><span class="num bm__v">15</span><span class="dg-label">회 시트 업로드</span></span>
-  </div>
+<div class="dg bm diagram" role="img" aria-label="단건 등록: 캘린더 50개 곱하기 일정 15개는 750건을 하나씩 직접 입력. 일괄 등록: 750건을 1회 최대 50건씩 나누면 시트 업로드 15회">
+  {rows.map((r) => (
+    <div class="bm__row">
+      <p class="bm__name">{r.name}</p>
+      <div class="bm__eq">
+        {r.terms.map((t) => t.op ? (
+          <span class="bm__op" aria-hidden="true">{t.op}</span>
+        ) : (
+          <span class:list={['bm__term', t.res && `bm__res bm__res--${t.res}`]}>
+            <span class="bm__label">{t.label}</span>
+            <span class="bm__val"><span class="bm__v">{t.v}</span><span class="bm__u">{t.unit}</span></span>
+          </span>
+        ))}
+      </div>
+    </div>
+  ))}
 </div>
 <style>
   .bm { display: grid; border-top: 1px solid var(--color-ink); }
-  .bm__eq { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-sm) var(--space-lg); padding-block: var(--space-lg); }
-  .bm__eq + .bm__eq { border-top: 1px solid var(--color-rule); }
-  .bm__term { display: grid; gap: var(--space-2xs); }
-  .bm__v { font-size: clamp(2rem, 3vw, 3rem); line-height: 1; color: var(--color-ink); }
-  .bm__before .bm__res .bm__v { color: var(--color-muted); }
-  .bm__after .bm__res .bm__v { color: var(--color-accent); }
-  .bm__op { font-size: 1.5rem; color: var(--color-muted); padding-bottom: 1.4rem; }
+  .bm__row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-md) var(--space-lg); align-items: end; padding-block: var(--space-xl); }
+  .bm__row + .bm__row { border-top: 1px solid var(--color-rule); }
+  .bm__name { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); padding-bottom: 0.55rem; }
+  .bm__eq { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-md) var(--space-lg); }
+  .bm__term { display: grid; gap: var(--space-xs); }
+  .bm__label { font-size: var(--text-sm); color: var(--color-ink-2); }
+  .bm__val { display: flex; align-items: baseline; gap: 3px; }
+  .bm__v { font-family: var(--font-display); font-size: clamp(2rem, 2.6vw, 2.75rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+  .bm__u { font-size: var(--text-md); font-weight: 600; color: var(--color-ink-2); }
+  .bm__res--before .bm__v, .bm__res--before .bm__u { color: var(--color-muted); }
+  .bm__res--after .bm__v, .bm__res--after .bm__u { color: var(--color-accent-text); }
+  .bm__op { font-size: 1.375rem; line-height: 1; color: var(--color-muted); padding-bottom: 0.6rem; }
+  @media (max-width: 40rem) {
+    .bm__row { grid-template-columns: minmax(0, 1fr); }
+    .bm__name { padding-bottom: 0; }
+    .bm__eq { gap: var(--space-md); }
+  }
 </style>
