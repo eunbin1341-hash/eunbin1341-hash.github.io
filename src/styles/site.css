@@ -17,7 +17,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 figure { margin: 0; }
 dl, dd { margin: 0; }
 strong { font-weight: 600; }
-.num, .fig { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; font-weight: 400; }
+.num, .fig { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 .muted { color: var(--color-muted); }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-tooltip); background: var(--color-ink); color: var(--color-paper); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); }
 .skip:focus-visible { top: var(--space-md); }
@@ -95,7 +95,7 @@ strong { font-weight: 600; }
 .dg-chip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-xs); border-radius: var(--radius-card); background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-xs); white-space: nowrap; }
 .dg-chip--accent { background: var(--color-accent-text); color: var(--color-accent-ink); }
 .dg-chip--ink { background: var(--color-ink); color: var(--color-paper); }
-.dg-badge { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font-family: var(--font-outlier); font-size: 0.75rem; flex-shrink: 0; }
+.dg-badge { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font-size: 0.75rem; flex-shrink: 0; }
 .dg-badge--accent { background: var(--color-accent-text); color: var(--color-accent-ink); }
 
 /* 그리드 안의 가로 스크롤 다이어그램이 부모 폭을 밀어내지 않도록 (min-width: auto 방지) */

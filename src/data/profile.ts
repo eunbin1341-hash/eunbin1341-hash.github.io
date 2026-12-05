@@ -9,7 +9,7 @@ export const profile = {
 
   // Hero
   headline: ['같은 문제를', '여러 번 곱씹는 기획자'],
-  heroLine: '여러 번 곱씹어, 사용자가 반복하는 일을 구조로 없앱니다.',
+  heroLine: '사용자가 반복하는 일을 찾아, 구조로 없앱니다.',
 
   // 연락처 (원본 PDF 기준)
   email: 'dmsqls2115@naver.com',
