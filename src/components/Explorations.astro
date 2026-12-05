@@ -43,14 +43,14 @@ import { u } from '../lib/url';
   .ex { display: grid; gap: var(--space-lg); }
   .ex__shots { display: grid; gap: var(--space-xs); }
   .ex--phone .ex__shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ex--phone .ex__shots img { border-radius: 10px; border: 1px solid var(--color-rule); background: var(--color-paper); }
+  .ex--phone .ex__shots img { border-radius: var(--radius-card); border: 1px solid var(--color-rule); background: var(--color-paper); }
   .ex--phone .ex__shots img:nth-child(2) { margin-top: var(--space-xl); }
   .ex--wide .ex__shots img { border-radius: var(--radius-card); border: 1px solid var(--color-rule); background: var(--color-paper); }
   .ex__text { display: grid; gap: var(--space-xs); }
   .ex__title { font-size: 1.25rem; letter-spacing: -0.02em; }
   .ex__sub { font-size: var(--text-sm); color: var(--color-muted); }
   .ex__points { display: grid; gap: var(--space-2xs); margin-top: var(--space-xs); }
-  .ex__points li { position: relative; padding-left: var(--space-md); font-size: 0.9375rem; color: var(--color-ink-2); line-height: 1.6; }
+  .ex__points li { position: relative; padding-left: var(--space-md); font-size: var(--text-md); color: var(--color-ink-2); line-height: 1.6; }
   .ex__points li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 6px; height: 1px; background: var(--color-ink-2); }
   .ex__stack { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
   .ex__note { font-size: var(--text-sm); color: var(--color-muted); }

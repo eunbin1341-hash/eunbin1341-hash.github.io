@@ -15,8 +15,7 @@ npm run preview   # 빌드 결과 미리보기
 
 | 바꾸고 싶은 것 | 파일 |
 | --- | --- |
-| 이름, 한 줄 소개, 이메일, 전화번호, 전화 노출 여부(`showPhone`), SEO 문구, 기획 철학, 마무리 문장 | `src/data/profile.ts` |
-| 일하는 방식 5단계와 프로젝트별 근거 | `src/data/process.ts` |
+| 이름, 한 줄 소개, 이메일, 전화 노출 여부(`showPhone`), 검색 노출 여부(`seo.indexable`), 기획 철학, 지향하는 기획 3원칙, 마무리 문장 | `src/data/profile.ts` |
 | 경력 (세일즈포스코리아, 링커리어, 디웨일) | `src/data/experience.ts` |
 | 대표 프로젝트 3개와 상세 페이지 본문 | `src/data/projects.ts` |
 | 사이드 프로젝트 3개, 링크(`url`) | `src/data/explorations.ts` |

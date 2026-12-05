@@ -93,7 +93,7 @@ const items = [...experiences].sort((a, b) => b.start.localeCompare(a.start)); /
   @keyframes tl-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
   .tl__group h4 { font-size: 1rem; letter-spacing: -0.015em; margin-bottom: var(--space-sm); }
   .tl__group ul { display: grid; gap: var(--space-xs); }
-  .tl__group li { position: relative; padding-left: var(--space-md); font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-2); }
+  .tl__group li { position: relative; padding-left: var(--space-md); font-size: var(--text-md); line-height: 1.6; color: var(--color-ink-2); }
   .tl__group li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 6px; height: 1px; background: var(--color-ink-2); }
 
   .tl__related { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }

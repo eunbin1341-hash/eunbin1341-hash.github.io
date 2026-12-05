@@ -4,7 +4,7 @@
 
 | URL | 페이지 | 데이터 |
 | --- | --- | --- |
-| `/` | 메인 (6개 섹션) | `profile.ts`, `process.ts`, `experience.ts`, `projects.ts`, `explorations.ts` |
+| `/` | 메인 (6개 섹션) | `profile.ts`, `experience.ts`, `projects.ts`, `explorations.ts` |
 | `/work/review-cycle/` | Project 01 성과평가 '회차' 기능 | `projects.ts` |
 | `/work/cms-admin/` | Project 02 구독 캘린더 CMS 0→1 | `projects.ts` |
 | `/work/review-studio/` | Project 03 AI 기획서 검수 서비스 | `projects.ts` |
@@ -17,7 +17,7 @@ NAV (sticky, 현재 섹션 표시)
 │
 ├─ 01 HERO          같은 문제를 여러 번 곱씹는 기획자
 │                   + 반복을 줄인 기록 3행 (각 행 → 프로젝트 상세)
-├─ 02 ABOUT         철학 → 지향하는 기획 3원칙 → 일하는 방식 5단계 노드 → Impact
+├─ 02 ABOUT         철학 → 지향하는 기획 3원칙 (5단계 노드는 프로젝트 흐름을 쪼개 보여 줘 12.05 제거)
 ├─ 03 EXPERIENCE    세일즈포스 → 링커리어 → 디웨일 (세로 타임라인, 펼침 상세)
 ├─ 04 WORK          인덱스 3행 + 고정 미리보기 패널 (모바일: 행마다 이미지)
 ├─ 05 EXPLORATIONS  AI로 만든 개인 프로젝트 3개 (작은 갤러리, 회색 밴드)
@@ -56,7 +56,6 @@ FOOTER     연락처 한 줄
 | `Nav.astro` | components | 데스크톱 링크 / 모바일 메뉴 버튼, 현재 섹션 표시 |
 | `Footer.astro` | components | 상세 페이지 하단 |
 | `Ledger.astro` | components | Hero 반복 기록 3행 다이어그램 |
-| `Process.astro` | components | About 5단계 노드 탭 |
 | `Timeline.astro` | components | Experience 타임라인 |
 | `WorkIndex.astro` | components | Work 인덱스 + 미리보기 |
 | `Blocks.astro` | components | 상세 페이지 콘텐츠 블록 렌더러 |

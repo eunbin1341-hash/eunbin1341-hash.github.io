@@ -37,7 +37,7 @@ OKLCH로 정의, 모든 색은 `src/styles/tokens.css` 토큰을 거칩니다.
 | Display + Body | Pretendard Variable | 한글과 라틴이 한 가족으로 자연스럽게 섞임, 굵기 폭이 넓어 편집형 대비를 만들기 좋음 |
 | Figure (outlier, 1역할) | JetBrains Mono | 숫자, 기간, 수치 변화(3회 → 1회) 전용. 라벨이나 장식에는 쓰지 않음 |
 
-굵기는 400 / 700 / 800 세 가지만 사용합니다.
+Pretendard 굵기는 400 / 700 / 800 세 가지만 사용합니다. 숫자 전용 JetBrains Mono만 500을 씁니다. 숫자 서체는 숫자 부분에만 적용하고, 뒤에 붙는 한글 단위(회, 건, 개 팀)는 Pretendard로 둡니다.
 
 ### Font hierarchy (1440px 기준)
 
@@ -48,7 +48,7 @@ OKLCH로 정의, 모든 색은 `src/styles/tokens.css` 토큰을 거칩니다.
 | `--text-section` | clamp(2rem, 3vw, 3rem) | 1.12 | -0.025em | 섹션 h2 |
 | `--text-title` | clamp(1.25rem, 1vw + 0.9rem, 1.625rem) | 1.3 | -0.015em | 항목 제목 h3 |
 | `--text-lead` | clamp(1.125rem, 0.4vw + 1rem, 1.375rem) | 1.6 | 0 | 리드 문장 |
-| `--text-md` | 1rem (본문 최소 16px) | 1.65 | 0 | 본문 |
+| `--text-md` | 1rem (본문 최소 16px) | 1.65 | 0 | 본문, 리스트, 표. 15px 이하는 라벨과 캡션에만 |
 | `--text-sm` | 0.875rem | 1.5 | 0 | 라벨, 캡션, 메타 |
 
 라벨은 대문자 트래킹을 쓰지 않고 본문 서체 한 단계 작은 크기, 문장형으로 씁니다. 한국어 본문은 `word-break: keep-all`.
@@ -68,7 +68,8 @@ OKLCH로 정의, 모든 색은 `src/styles/tokens.css` 토큰을 거칩니다.
 ## 5. Border and radius
 
 - 헤어라인 1px `--color-rule`이 기본 구분선
-- 반경은 단계별로 하나: 이미지와 웰 2px, 버튼 2px, 노드 원형
+- 반경은 단계별로 하나: 이미지와 웰 2px(폰 캡처 포함), 버튼 2px, 노드 원형
+- 수치 변화는 취소선 없이 "이전 → 이후"로 표기합니다. 이전 값은 muted 색, 작은 크기로만 구분합니다.
 - 그림자는 쓰지 않습니다. 깊이는 크기와 굵기, 바탕 톤(paper → paper-2 → ink)으로 만듭니다.
 
 ## 6. Button and interaction styles
@@ -79,7 +80,6 @@ OKLCH로 정의, 모든 색은 `src/styles/tokens.css` 토큰을 거칩니다.
 | Secondary | 1px ink 테두리, 투명 | hover: paper-2 채움 |
 | Text link | 밑줄 1px, offset 0.16em | hover: accent 색 |
 | 인덱스 행 (Work, Ledger) | 행 전체가 링크 | hover/focus: 번호와 화살표 아이콘이 accent, 미리보기 전환 |
-| 노드 탭 (About 프로세스) | 원형 노드 + 라벨 | 선택: accent 채움, 키보드 좌우 화살표 이동 |
 
 모든 컨트롤에 `:focus-visible` 즉시 표시, 버튼 라벨은 줄바꿈하지 않습니다.
 
@@ -93,4 +93,4 @@ OKLCH로 정의, 모든 색은 `src/styles/tokens.css` 토큰을 거칩니다.
 6. `prefers-reduced-motion: reduce`에서는 모든 움직임이 최종 상태로 즉시 표시됩니다.
 7. 금지: 패럴랙스, 커스텀 커서, 자동 슬라이드, 무한 반복 애니메이션.
 
-모바일: hover 미리보기 대신 각 프로젝트에 이미지가 인라인으로 붙고, About 프로세스는 탭 대신 펼쳐진 세로 목록, 타임라인은 단일 열로 재설계합니다.
+모바일: hover 미리보기 대신 각 프로젝트에 이미지가 인라인으로 붙고, 원칙 3열은 세로 목록, 타임라인은 단일 열로 재설계합니다.
