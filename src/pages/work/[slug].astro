@@ -49,7 +49,7 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
         {p.keyResults.map((k) => (
           <div class="cs-kr">
             <dt>{k.label}{k.note && <span class="cs-kr__note">{k.note}</span>}</dt>
-            <dd>{k.from && <><span class="num cs-kr__from">{k.from}</span><Icon name="arrow-right" class="icon cs-kr__arrow" /></>}<span class:list={[{ num: /^\d/.test(k.value) }, 'cs-kr__to']}>{k.value}</span></dd>
+            <dd>{k.from && <><span class="num cs-kr__from">{k.from}</span><Icon name="arrow-right" class="icon cs-kr__arrow" /></>}<span class="cs-kr__to">{k.value.split(/(\d[\d.,]*)/).map((t, j) => (j % 2 ? <span class="num">{t}</span> : t))}</span></dd>
           </div>
         ))}
       </dl>
@@ -135,7 +135,7 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-kr__from { font-size: 1.125rem; color: var(--color-muted); text-decoration: line-through; text-decoration-color: var(--color-rule-strong); }
   .cs-kr__arrow { width: 18px; height: 18px; color: var(--color-muted); align-self: center; }
   .cs-kr__to { font-size: clamp(2rem, 2.6vw, 2.75rem); line-height: 1; color: var(--color-ink); font-weight: 700; letter-spacing: -0.02em; }
-  .cs-kr__to.num { font-weight: 500; }
+  .cs-kr__to .num { font-weight: 500; letter-spacing: -0.02em; }
   .cs-kr:first-child .cs-kr__to { color: var(--color-accent); }
 
   .cs-body { margin-top: var(--space-4xl); }
