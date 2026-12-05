@@ -1,0 +1,73 @@
+---
+import '../styles/site.css';
+import Nav from '../components/Nav.astro';
+import { profile } from '../data/profile';
+import { u } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  page: 'home' | 'work' | 'page';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+const { title = profile.seo.title, description = profile.seo.description, page, jsonLd, noindex = false } = Astro.props;
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const ogImage = site ? new URL(u('/og.png'), site).href : undefined;
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={`${profile.nameKo} (${profile.nameEn})`} />
+    <meta name="theme-color" content="#f5f6f8" />
+    {(noindex || !profile.seo.indexable) && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={page === 'home' ? 'profile' : 'article'} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={`${profile.nameKo} Portfolio`} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body data-page={page}>
+    <a class="skip" href="#main">본문으로 건너뛰기</a>
+    <Nav page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <slot name="after" />
+    <script>
+      // 스크롤 등장: 페이지당 한 종류. IntersectionObserver가 없거나 동작 감소 설정이면 바로 보임.
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!('IntersectionObserver' in window) || reduce) {
+        items.forEach((el) => el.classList.add('is-in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

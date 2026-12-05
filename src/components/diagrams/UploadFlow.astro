@@ -1,0 +1,72 @@
+---
+// P02 결과: 일괄 등록 6단계 + 유효성 검증 규칙. compact = 미리보기용(단계만)
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const steps = [
+  { t: '캘린더 선택', d: '업로드할 구독 캘린더 먼저 지정' },
+  { t: '전용 양식 다운로드', d: '구글 시트 양식 (.xlsx)' },
+  { t: '파일 업로드', d: '드래그 앤 드롭 / 로컬 파일 찾기' },
+  { t: '유효성 검증', d: '통과해야만 목록에 반영', key: true },
+  { t: '저장', d: "'임시저장' 상태로 일괄 생성", hold: true },
+  { t: '검수 후 공개 전환', d: '운영자 확인 뒤 노출' },
+];
+const rules = [
+  { k: '파일', v: ['.xlsx, 파일 1개, 최대 50건', '필수 컬럼 누락 시 전체 실패'] },
+  { k: '입력', v: ['필수값 공란 불가', '종료일 ≥ 시작일, YYYY-MM-DD'] },
+  { k: '보정', v: ['시간 공란 → 종일 일정', "장소 공란 → '장소 없음'"] },
+  { k: '실패', v: ['에러 토스트로 실패 사유 노출'] },
+];
+---
+<div class:list={['dg', 'uf', 'diagram', { 'uf--compact': compact, 'dg-well': !compact }]} role="img" aria-label="일괄 등록 6단계: 캘린더 선택, 양식 다운로드, 파일 업로드, 유효성 검증, 임시저장으로 저장, 검수 후 공개 전환">
+  <ol class="uf__steps">
+    {steps.map((s, i) => (
+      <li class:list={['uf__step', { 'is-key': s.key, 'is-hold': s.hold }]}>
+        <span class:list={['dg-badge', { 'dg-badge--accent': s.key }]}>{i + 1}</span>
+        <span class="uf__t">{s.t}</span>
+        <span class="uf__d">{s.d}</span>
+      </li>
+    ))}
+  </ol>
+  {!compact && (
+    <div class="uf__side">
+      <div class="uf__rules">
+        <p class="uf__h">4. 유효성 검증 규칙</p>
+        <dl>
+          {rules.map((r) => (
+            <div class="uf__rule"><dt><span class="dg-chip dg-chip--accent">{r.k}</span></dt><dd>{r.v.map((x) => <span>{x}</span>)}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div class="uf__hold">
+        <p class="uf__h">5. 왜 임시저장인가</p>
+        <p>대량 업로드는 오류가 섞일 수 있는 데이터입니다. 바로 공개하지 않고 임시저장으로 생성합니다.</p>
+        <p class="dg-accent dg-strong">등록된 일정을 검수 후 공개해 잘못된 일정 노출 방지</p>
+      </div>
+    </div>
+  )}
+</div>
+<style>
+  .uf { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); }
+  .uf__steps { position: relative; display: grid; gap: var(--space-xs); }
+  .uf__steps::before { content: ""; position: absolute; left: calc(var(--space-md) + 10px); top: var(--space-lg); bottom: var(--space-lg); width: 1px; background: var(--color-rule-strong); }
+  .uf__step { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+  .uf__step .dg-badge { grid-row: span 2; }
+  .uf__step.is-key { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+  .uf__step.is-key .dg-badge { background: var(--color-accent-ink); color: var(--color-accent); }
+  .uf__step.is-key .uf__t, .uf__step.is-key .uf__d { color: var(--color-accent-ink); }
+  .uf__step.is-hold { border-color: var(--color-accent); }
+  .uf__t { font-weight: 700; color: var(--color-ink); font-size: var(--text-sm); }
+  .uf__d { font-size: var(--text-xs); color: var(--color-muted); }
+  .uf__side { display: grid; gap: var(--space-md); align-content: start; }
+  .uf__rules, .uf__hold { padding: var(--space-lg); background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-card); display: grid; gap: var(--space-sm); }
+  .uf__rules { border-color: var(--color-accent); }
+  .uf__h { font-weight: 700; color: var(--color-ink); font-size: var(--text-sm); }
+  .uf__rules dl { display: grid; gap: var(--space-sm); }
+  .uf__rule { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--space-sm); align-items: start; padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
+  .uf__rule dd { display: grid; gap: 2px; font-size: var(--text-xs); color: var(--color-ink-2); }
+  .uf__hold p { font-size: var(--text-xs); }
+  .uf--compact { grid-template-columns: minmax(0, 1fr); }
+  .uf--compact .uf__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uf--compact .uf__steps::before { display: none; }
+  @media (max-width: 60rem) { .uf { grid-template-columns: minmax(0, 1fr); } }
+</style>

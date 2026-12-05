@@ -1,0 +1,227 @@
+---
+import Icon from './Icon.astro';
+import { profile, philosophy, principles } from '../data/profile';
+import { processSteps, impact } from '../data/process';
+import { projects } from '../data/projects';
+import { u } from '../lib/url';
+const photo = profile.photo;
+const tabs = [...processSteps.map((s) => ({ id: s.id, ko: s.ko, en: s.en })), { id: 'impact', ko: '결과', en: 'Impact' }];
+---
+<section id="about" class="section about" aria-labelledby="about-title">
+  <div class="container grid">
+    <!-- 1. 철학 -->
+    <div class="about__head" data-reveal>
+      <h2 id="about-title">{philosophy.heading}</h2>
+      {philosophy.paragraphs.map((t) => <p class="about__para">{t}</p>)}
+    </div>
+    {photo && (
+      <figure class="about__photo" data-reveal style="--i:1">
+        <img src={u(photo.src)} width={photo.width} height={photo.height} alt={photo.alt} loading="lazy" decoding="async" />
+      </figure>
+    )}
+
+    <!-- 2. 지향하는 기획 -->
+    <div class="about__principles">
+      <h3 class="about__sub">제가 지향하는 기획</h3>
+      <ol class="principles">
+        {principles.map((pr, i) => (
+          <li class="principle" data-reveal style={`--i:${i}`}>
+            <span class="principle__n num">{String(i + 1).padStart(2, '0')}</span>
+            <h4 class="principle__t">{pr.title}</h4>
+            <p class="principle__b">{pr.body}</p>
+            <a class="link principle__src" href={u(`/work/${pr.source.slug}/`)}>{pr.source.label}에서</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <!-- 3. 일하는 방식 -->
+    <div class="about__process">
+      <div class="process__intro">
+        <h3 class="about__sub">문제를 제품의 변화로 잇는 다섯 단계</h3>
+        <p class="process__hint muted">단계를 누르면 세 프로젝트에서의 실제 근거가 보입니다.</p>
+      </div>
+
+      <div class="process" data-process>
+        <div class="process__rail" role="tablist" aria-label="일하는 방식 단계" data-process-tabs hidden>
+          {tabs.map((t, i) => (
+            <button class:list={['process__node', { 'process__node--end': t.id === 'impact' }]} type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={t.id}>
+              <span class="process__dot" aria-hidden="true"></span>
+              <span class="process__en">{t.en}</span>
+              <span class="process__ko">{t.ko}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="process__panels">
+          {processSteps.map((s, i) => (
+            <div class="process__panel" role="tabpanel" id={`panel-${s.id}`} aria-labelledby={`tab-${s.id}`} data-panel={s.id}>
+              <div class="process__hd"><span class="num">{String(i + 1).padStart(2, '0')}</span><h4>{s.ko}</h4><span class="muted" lang="en">{s.en}</span></div>
+              <p class="process__summary">{s.summary}</p>
+              <ul class="evidence">
+                {s.evidence.map((e) => (
+                  <li>
+                    <a class="evidence__row" href={u(`/work/${e.slug}/`)}>
+                      <span class="evidence__p num">P{e.project}</span>
+                      <span class="evidence__t">{e.text}</span>
+                      <Icon name="arrow-up-right" class="icon evidence__go" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div class="process__panel process__panel--impact" role="tabpanel" id="panel-impact" aria-labelledby="tab-impact" data-panel="impact">
+            <div class="process__hd"><h4>{impact.ko}</h4></div>
+            <p class="process__summary">{impact.summary}</p>
+            <ul class="impact">
+              {projects.map((p) => (
+                <li>
+                  <a class="impact__row" href={u(`/work/${p.slug}/`)}>
+                    <span class="impact__fig"><span class="num impact__from">{p.ledger.fromText}</span><Icon name="arrow-right" class="icon impact__arrow" /><span class="num impact__to">{p.ledger.toText}</span></span>
+                    <span class="impact__label">{p.ledger.label}{p.ledger.note ? ` (${p.ledger.note})` : ''}</span>
+                    <span class="impact__proj muted">{p.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__head { grid-column: 1 / span 7; display: grid; gap: var(--space-lg); align-content: start; }
+  .about__head h2 { font-size: var(--text-section); line-height: 1.14; max-width: 16ch; overflow-wrap: break-word; min-width: 0; text-wrap: balance; margin-bottom: var(--space-md); }
+  .about__para { font-size: var(--text-lead); line-height: 1.7; color: var(--color-ink-2); max-width: 44ch; }
+  .about__photo { grid-column: 9 / -1; align-self: start; }
+  .about__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); filter: saturate(0.85); }
+
+  .about__sub { font-size: var(--text-title); letter-spacing: -0.02em; }
+  .about__principles { grid-column: 1 / -1; margin-top: var(--space-4xl); }
+  .principles { margin-top: var(--space-xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); border-top: 1px solid var(--color-ink); }
+  .principle { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--space-sm); padding-top: var(--space-lg); padding-right: var(--space-lg); }
+  .principle + .principle { border-left: 1px solid var(--color-rule); padding-left: var(--space-lg); }
+  .principle__n { font-size: var(--text-sm); color: var(--color-accent); }
+  .principle__t { font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.02em; max-width: 16ch; }
+  .principle__b { color: var(--color-ink-2); max-width: 36ch; }
+  .principle__src { justify-self: start; font-size: var(--text-sm); color: var(--color-muted); min-height: 32px; display: inline-flex; align-items: center; }
+
+  .about__process { grid-column: 1 / -1; margin-top: var(--space-4xl); }
+  .process__intro { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-lg); flex-wrap: wrap; }
+  .process__hint { font-size: var(--text-sm); }
+  .process { margin-top: var(--space-xl); }
+
+  /* rail: 노드와 선. 선택된 단계까지 선이 진해진다 */
+  .process__rail { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-top: var(--space-md); }
+  .process__rail::before { content: ""; position: absolute; left: 10px; right: calc(100% / 6 - 14px); top: calc(var(--space-md) + 10px); height: 1px; background: var(--color-rule-strong); }
+  .process__node { position: relative; display: grid; justify-items: start; gap: var(--space-2xs); padding: 0 var(--space-md) var(--space-lg) 0; background: none; border: 0; text-align: left; color: var(--color-ink-2); cursor: pointer; border-radius: var(--radius-card); font: inherit; }
+  .process__dot { width: 21px; height: 21px; border-radius: 50%; background: var(--color-paper); border: 1.5px solid var(--color-ink-2); margin-bottom: var(--space-md); transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+  .process__node--end .process__dot { border-radius: 2px; }
+  .process__en { font-size: var(--text-sm); color: var(--color-muted); }
+  .process__ko { font-size: 1.0625rem; font-weight: 700; color: var(--color-ink); letter-spacing: -0.015em; }
+  .process__node:hover .process__dot { border-color: var(--color-ink); background: var(--color-paper-3); }
+  .process__node:active .process__dot { transform: scale(0.92); }
+  .process__node:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+  .process__node[aria-selected="true"] .process__dot { background: var(--color-accent); border-color: var(--color-accent); }
+  .process__node[aria-selected="true"] .process__en { color: var(--color-accent); }
+
+  .process__panels { border-top: 1px solid var(--color-ink); }
+  .process__panel { display: grid; grid-template-rows: auto 1fr; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-block: var(--space-xl) var(--space-sm); }
+  .process__panel + .process__panel { border-top: 1px solid var(--color-rule); }
+  .process__hd { grid-column: 1 / span 4; font-size: var(--text-title); letter-spacing: -0.02em; display: flex; gap: var(--space-sm); align-items: baseline; flex-wrap: wrap; }
+  .process__hd h4 { font-size: inherit; letter-spacing: inherit; }
+  .process__hd .num { font-size: var(--text-sm); color: var(--color-accent); }
+  .process__hd .muted { font-size: var(--text-sm); color: var(--color-muted); }
+  .process__summary { grid-column: 1 / span 4; grid-row: 2; margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 32ch; }
+  .evidence, .impact { grid-column: 6 / -1; grid-row: 1 / span 2; }
+  .evidence li, .impact li { border-bottom: 1px solid var(--color-rule); }
+  .evidence li:first-child, .impact li:first-child { border-top: 1px solid var(--color-rule); }
+  .evidence__row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 18px; gap: var(--space-md); align-items: center; min-height: 60px; padding-block: var(--space-sm); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); transition: background-color var(--dur-short) var(--ease-out); }
+  .evidence__row:hover { background: var(--color-paper-2); }
+  .evidence__row:focus-visible, .impact__row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .evidence__row:active, .impact__row:active { background: var(--color-paper-3); }
+  .evidence__p { font-size: var(--text-sm); color: var(--color-muted); padding-left: var(--space-xs); }
+  .evidence__go { width: 16px; height: 16px; color: var(--color-muted); }
+  .evidence__row:hover .evidence__go { color: var(--color-accent); }
+  .impact__row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--space-lg); align-items: baseline; padding-block: var(--space-md); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); transition: background-color var(--dur-short) var(--ease-out); }
+  .impact__row:hover { background: var(--color-paper-2); }
+  .impact__fig { grid-row: span 2; display: inline-flex; align-items: baseline; gap: var(--space-xs); padding-left: var(--space-xs); white-space: nowrap; }
+  .impact__from { color: var(--color-muted); font-size: var(--text-sm); text-decoration: line-through; }
+  .impact__arrow { width: 14px; height: 14px; color: var(--color-muted); align-self: center; }
+  .impact__to { font-size: 1.5rem; color: var(--color-accent); }
+  .impact__label { font-weight: 700; }
+  .impact__proj { font-size: var(--text-sm); }
+
+  /* JS 탭 모드 (데스크톱): 선택된 패널만 */
+  .process.is-tabs .process__rail { display: grid; }
+  .process.is-tabs .process__panel:not(.is-active) { display: none; }
+  .process.is-tabs .process__panel + .process__panel { border-top: 0; }
+  .process.is-tabs .process__hd .num { display: none; }
+  .process.is-tabs .process__panel.is-active { animation: panel-in var(--dur-long) var(--ease-out); }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .process.is-tabs .process__panel.is-active { animation: none; } }
+
+  @media (max-width: 75rem) {
+    .about__photo { grid-column: 8 / -1; }
+    .principle__t { font-size: 1.125rem; }
+  }
+  @media (max-width: 60rem) {
+    .about__head { grid-column: 1 / -1; }
+    .about__photo { grid-column: 1 / span 4; margin-top: var(--space-2xl); }
+    .about__principles, .about__process { margin-top: var(--space-3xl); }
+    .principles { grid-template-columns: minmax(0, 1fr); }
+    .principle, .principle + .principle { border-left: 0; padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule); }
+    .process__panel { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+    .process__hd, .process__summary, .evidence, .impact { grid-column: 1; grid-row: auto; }
+    .impact__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xs); }
+    .impact__fig { grid-row: auto; padding-left: 0; }
+  }
+  @media (max-width: 40rem) {
+    .about__photo { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  // 데스크톱에서만 탭으로 동작. 모바일, JS 꺼짐에서는 모든 단계를 세로로 펼쳐 보여준다.
+  const root = document.querySelector<HTMLElement>('[data-process]');
+  if (root) {
+    const rail = root.querySelector<HTMLElement>('[data-process-tabs]')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const mq = window.matchMedia('(min-width: 60.01rem)');
+
+    const select = (id: string, focus = false) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === id));
+    };
+    const apply = () => {
+      const on = mq.matches;
+      root.classList.toggle('is-tabs', on);
+      rail.hidden = !on;
+      panels.forEach((p) => (on ? p.setAttribute('role', 'tabpanel') : p.removeAttribute('role')));
+      if (on) select(tabs.find((t) => t.getAttribute('aria-selected') === 'true')?.dataset.tab ?? tabs[0].dataset.tab!);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t.dataset.tab!));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key;
+        let n = -1;
+        if (k === 'ArrowRight') n = (i + 1) % tabs.length;
+        else if (k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        else if (k === 'Home') n = 0;
+        else if (k === 'End') n = tabs.length - 1;
+        if (n >= 0) { e.preventDefault(); select(tabs[n].dataset.tab!, true); }
+      });
+    });
+    mq.addEventListener('change', apply);
+    apply();
+  }
+</script>

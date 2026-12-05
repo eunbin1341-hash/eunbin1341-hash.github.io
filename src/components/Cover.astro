@@ -1,0 +1,19 @@
+---
+// 프로젝트 커버: 실제 화면 이미지가 있으면 이미지, 없으면 시스템 도식(compact)
+import Diagram from './diagrams/Diagram.astro';
+import type { Project } from '../data/projects';
+import { u } from '../lib/url';
+interface Props { p: Project; eager?: boolean }
+const { p, eager = false } = Astro.props;
+---
+<div class="cover">
+  {p.coverImage ? (
+    <img class="cover__img" src={u(p.coverImage.src)} width={p.coverImage.width} height={p.coverImage.height} alt={p.coverImage.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <Diagram k={p.cover} compact />
+  )}
+</div>
+<style>
+  .cover { width: 100%; }
+  .cover__img { width: 100%; height: auto; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+</style>

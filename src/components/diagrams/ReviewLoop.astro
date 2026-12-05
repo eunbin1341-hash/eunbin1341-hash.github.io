@@ -1,0 +1,54 @@
+---
+// P03 다음 단계: 수정 → 재검수 루프 (점수는 설명을 위한 예시)
+---
+<div class="dg dg-well rl diagram" role="img" aria-label="개선안 확인, 단계별 수정, 같은 기획서로 재검수, 점수 비교 78점에서 86점(예시)으로 이어지는 루프. 목표 점수에 닿을 때까지 반복하도록 히스토리 저장">
+  <ol class="rl__steps">
+    <li class="rl__s">
+      <p class="rl__h"><span class="dg-badge">1</span>개선안 확인</p>
+      <ul class="rl__pri">
+        <li><span class="dg-chip dg-chip--accent">상</span>수정 필요</li>
+        <li><span class="dg-chip dg-chip--ink">중</span>보완</li>
+        <li><span class="dg-chip">하</span>다듬기</li>
+      </ul>
+    </li>
+    <li class="rl__s">
+      <p class="rl__h"><span class="dg-badge">2</span>Step별 수정</p>
+      <ul class="rl__checks">
+        <li class="is-done"><span class="rl__box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></span>Step 1, 상</li>
+        <li class="is-done"><span class="rl__box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg></span>Step 2, 중</li>
+        <li><span class="rl__box" aria-hidden="true"></span>Step 3, 하</li>
+      </ul>
+    </li>
+    <li class="rl__s rl__s--key">
+      <p class="rl__h"><span class="dg-badge dg-badge--accent">3</span>재검수</p>
+      <p class="rl__body">같은 기획서로<br />리뷰 다시 실행</p>
+    </li>
+    <li class="rl__s">
+      <p class="rl__h"><span class="dg-badge">4</span>점수 비교</p>
+      <p class="rl__score"><span class="num rl__a">78</span><svg class="rl__arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg><span class="num rl__b">86</span></p>
+      <p class="dg-label">수정 전 → 수정 후 (예시)</p>
+    </li>
+  </ol>
+  <p class="rl__back dg-accent">목표 점수에 닿을 때까지 반복할 수 있도록 히스토리 저장 기능 추가</p>
+</div>
+<style>
+  .rl { display: grid; gap: var(--space-md); }
+  .rl__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+  .rl__s { display: grid; align-content: start; gap: var(--space-md); padding: var(--space-md); background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+  .rl__s--key { border-color: var(--color-accent); }
+  .rl__h { display: flex; align-items: center; gap: var(--space-xs); font-weight: 700; color: var(--color-ink); }
+  .rl__pri, .rl__checks { display: grid; gap: var(--space-xs); font-size: var(--text-xs); }
+  .rl__pri li, .rl__checks li { display: flex; align-items: center; gap: var(--space-xs); }
+  .rl__box { display: inline-grid; place-items: center; width: 16px; height: 16px; border: 1.5px solid var(--color-rule-strong); border-radius: 2px; }
+  .rl__checks li.is-done .rl__box { background: var(--color-accent); border-color: var(--color-accent); }
+  .rl__box svg { width: 12px; height: 12px; fill: none; stroke: var(--color-accent-ink); stroke-width: 2; }
+  .rl__checks li:not(.is-done) { color: var(--color-muted); }
+  .rl__body { font-size: var(--text-sm); color: var(--color-ink); }
+  .rl__score { display: flex; align-items: center; gap: var(--space-xs); }
+  .rl__a { font-size: 1.75rem; color: var(--color-muted); }
+  .rl__b { font-size: 1.75rem; color: var(--color-accent); }
+  .rl__arr { width: 18px; height: 18px; fill: none; stroke: var(--color-muted); stroke-width: 1.6; }
+  .rl__back { font-size: var(--text-xs); font-weight: 700; padding-top: var(--space-sm); border-top: 1px dashed var(--color-accent); }
+  @media (max-width: 60rem) { .rl__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) { .rl__steps { grid-template-columns: minmax(0, 1fr); } }
+</style>

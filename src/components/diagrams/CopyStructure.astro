@@ -1,0 +1,38 @@
+---
+// P02 의사결정: 복사 일정 처리 방식, 연동 구조(BE) vs 독립 구조(기획)
+const kinds = [
+  { name: '연동 구조', who: 'BE팀 제안', linked: true, foot: 'A 수정 시 → B, C, D 전부 자동 반영' },
+  { name: '독립 구조', who: '기획팀 제안, 채택', linked: false, foot: 'A 수정 시 → B, C, D 영향 없음' },
+];
+const copies = ['B 그룹 1', 'C 그룹 2', 'D 그룹 3'];
+---
+<div class="dg dg-well cs diagram" role="img" aria-label="연동 구조는 원본 A를 수정하면 복사본 B, C, D에 모두 반영되고, 독립 구조는 복사된 순간부터 별개 일정이라 영향이 없음. 독립 구조 채택">
+  {kinds.map((k) => (
+    <div class:list={['cs__k', { 'is-chosen': !k.linked }]}>
+      <p class="cs__name"><span class="dg-strong">{k.name}</span> <span class="dg-label">{k.who}</span></p>
+      <div class="cs__tree">
+        <span class="cs__origin"><span class="dg-strong">A 원본 일정</span><span class="dg-label">대형 시상식 2025</span></span>
+        <svg class="cs__lines" viewBox="0 0 80 120" preserveAspectRatio="none" aria-hidden="true">
+          {[20, 60, 100].map((y) => <path d={`M0 60 C 40 60, 40 ${y}, 80 ${y}`} class:list={{ dashed: !k.linked }} />)}
+        </svg>
+        <ul class="cs__copies">{copies.map((c) => <li>{c}</li>)}</ul>
+      </div>
+      <p class:list={['cs__foot', { 'dg-accent': !k.linked }]}>{k.foot}</p>
+    </div>
+  ))}
+</div>
+<style>
+  .cs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+  .cs__k { display: grid; gap: var(--space-md); padding: var(--space-lg); background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+  .cs__k.is-chosen { border-color: var(--color-ink); }
+  .cs__name { display: flex; gap: var(--space-xs); align-items: baseline; flex-wrap: wrap; }
+  .cs__tree { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: center; }
+  .cs__origin { display: grid; gap: 2px; padding: var(--space-sm); border: 1px solid var(--color-ink); border-radius: var(--radius-card); font-size: var(--text-xs); }
+  .cs__lines { width: 100%; height: 120px; }
+  .cs__lines path { fill: none; stroke: var(--color-ink-2); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+  .cs__lines path.dashed { stroke-dasharray: 4 4; stroke: var(--color-accent); }
+  .cs__copies { display: grid; gap: var(--space-sm); }
+  .cs__copies li { padding: var(--space-xs) var(--space-sm); background: var(--color-paper-2); border-radius: var(--radius-card); font-size: var(--text-xs); color: var(--color-ink); }
+  .cs__foot { font-size: var(--text-xs); font-weight: 700; padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
+  @media (max-width: 40rem) { .cs { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,0 +1,77 @@
+---
+// Hero 시그니처: 세 프로젝트에서 반복이 줄어든 기록. 여러 노드가 하나로 모이는 도식 + 실제 수치.
+import Icon from './Icon.astro';
+import { projects } from '../data/projects';
+import { u } from '../lib/url';
+---
+<figure class="ledger" aria-labelledby="ledger-cap">
+  <figcaption id="ledger-cap" class="ledger__cap">반복을 줄인 기록</figcaption>
+  <ol class="ledger__rows">
+    {projects.map((p, i) => (
+      <li style={`--i:${i}`}>
+        <a class="ledger__row" href={u(`/work/${p.slug}/`)}>
+          <span class="ledger__idx num">{p.index}</span>
+          <span class="ledger__what">
+            <span class="ledger__label">{p.ledger.label}</span>
+            <span class="ledger__proj">{p.title}</span>
+          </span>
+          <svg class="ledger__dg diagram" viewBox="0 0 132 40" role="img" aria-label={`${p.ledger.fromText}에서 ${p.ledger.toText}로 줄어든 구조`}>
+            <g class="ledger__lines">
+              <path d="M10 8 C 56 8, 70 20, 112 20" pathLength="1" />
+              <path d="M10 20 L 112 20" pathLength="1" />
+              <path d="M10 32 C 56 32, 70 20, 112 20" pathLength="1" />
+            </g>
+            <circle class="ledger__from" cx="7" cy="8" r="3.5" />
+            <circle class="ledger__from" cx="7" cy="20" r="3.5" />
+            <circle class="ledger__from" cx="7" cy="32" r="3.5" />
+            <circle class="ledger__to" cx="121" cy="20" r="7" />
+          </svg>
+          <span class="ledger__fig">
+            <span class="ledger__before num">{p.ledger.fromText}</span>
+            <span class="visually-hidden">에서</span>
+            <Icon name="arrow-right" class="icon ledger__arrow" />
+            <span class="ledger__after num">{p.ledger.toText}</span>
+          </span>
+          <Icon name="arrow-up-right" class="icon ledger__go" />
+        </a>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .ledger { display: grid; gap: var(--space-sm); }
+  .ledger__cap { font-size: var(--text-sm); color: var(--color-muted); padding-bottom: var(--space-sm); border-bottom: 1px solid var(--color-ink); }
+  .ledger__rows li { border-bottom: 1px solid var(--color-rule); }
+  .ledger__row { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) 132px 8.5rem 20px; align-items: center; column-gap: var(--space-md); min-height: 72px; padding-block: var(--space-sm); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); transition: background-color var(--dur-short) var(--ease-out); }
+  .ledger__row:hover { background: var(--color-paper-2); }
+  .ledger__row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .ledger__row:active { background: var(--color-paper-3); }
+  .ledger__idx { font-size: var(--text-sm); color: var(--color-muted); padding-left: var(--space-xs); }
+  .ledger__what { display: grid; min-width: 0; }
+  .ledger__label { font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.015em; }
+  .ledger__proj { font-size: var(--text-sm); color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ledger__dg { width: 132px; height: 40px; overflow: visible; }
+  .ledger__lines path { fill: none; stroke: var(--color-rule-strong); stroke-width: 1.25; }
+  .ledger__from { fill: var(--color-paper); stroke: var(--color-ink-2); stroke-width: 1.25; }
+  .ledger__to { fill: var(--color-accent); }
+  .ledger__fig { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: var(--space-xs); white-space: nowrap; }
+  .ledger__before { color: var(--color-muted); font-size: var(--text-sm); text-decoration: line-through; text-decoration-color: var(--color-rule-strong); }
+  .ledger__arrow { color: var(--color-muted); width: 14px; height: 14px; align-self: center; }
+  .ledger__after { font-size: 1.25rem; color: var(--color-ink); }
+  .ledger__go { width: 18px; height: 18px; color: var(--color-muted); transition: transform var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .ledger__row:hover .ledger__go, .ledger__row:focus-visible .ledger__go { color: var(--color-accent); transform: translate(2px, -2px); }
+
+  /* 한 번만: 선이 그려지고 끝 노드가 채워진다 */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .ledger__lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ledger-draw 0.7s var(--ease-out) forwards; animation-delay: calc(0.35s + var(--i) * 0.12s); }
+    :global(.js) .ledger__to { transform-box: fill-box; transform-origin: center; transform: scale(0.2); opacity: 0; animation: ledger-pop 0.4s var(--ease-out) forwards; animation-delay: calc(0.85s + var(--i) * 0.12s); }
+  }
+  @keyframes ledger-draw { to { stroke-dashoffset: 0; } }
+  @keyframes ledger-pop { to { transform: scale(1); opacity: 1; } }
+
+  @media (max-width: 40rem) {
+    .ledger__row { grid-template-columns: 1.75rem minmax(0, 1fr) auto; row-gap: var(--space-2xs); }
+    .ledger__dg, .ledger__row .ledger__go { display: none; }
+  }
+</style>

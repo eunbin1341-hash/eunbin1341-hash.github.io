@@ -1,0 +1,75 @@
+---
+import Ledger from './Ledger.astro';
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container grid hero__grid">
+    <p class="hero__by">
+      <span class="hero__by-name"><strong>{profile.role}</strong> 서비스 기획자</span>
+      <span>{profile.basedIn}</span>
+      <span class="hero__by-motto">{profile.motto}</span>
+    </p>
+
+    <h1 id="hero-title" class="hero__title">
+      {profile.headline.map((line) => <span>{line}</span>)}
+    </h1>
+
+    <div class="hero__copy">
+      <p class="hero__line">{profile.heroLine}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#work">대표 프로젝트 보기</a>
+        <a class="link hero__contact" href="#contact">연락하기</a>
+      </div>
+    </div>
+
+    <div class="hero__ledger">
+      <Ledger />
+    </div>
+
+    <a class="hero__scroll" href="#about">
+      <span class="hero__scroll-line" aria-hidden="true"></span>
+      <span>어떻게 일하는지 보기</span>
+      <Icon name="arrow-right" class="icon hero__scroll-icon" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero { min-height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; padding-block: var(--space-2xl) var(--space-xl); }
+  .hero__grid { flex: 1; align-content: start; row-gap: 0; }
+  .hero__by { grid-column: 1 / -1; display: flex; flex-wrap: wrap; column-gap: var(--space-xl); row-gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); padding-bottom: var(--space-md); border-bottom: 1px solid var(--color-rule); }
+  .hero__by-name strong { color: var(--color-ink); font-weight: 700; }
+  .hero__by-motto { margin-left: auto; }
+  .hero__title { grid-column: 1 / -1; margin-top: var(--space-2xl); font-size: var(--text-display); line-height: 1.04; letter-spacing: var(--tracking-display); font-weight: 800; max-width: none; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+  .hero__title span { display: block; }
+  .hero__copy { grid-column: 1 / span 5; margin-top: var(--space-2xl); display: grid; align-content: start; gap: var(--space-xl); }
+  .hero__line { font-size: var(--text-lead); line-height: 1.55; color: var(--color-ink-2); max-width: 28ch; }
+  .hero__actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-lg); }
+  .hero__contact { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+  .hero__ledger { grid-column: 7 / -1; margin-top: var(--space-2xl); }
+  .hero__scroll { grid-column: 1 / -1; align-self: end; margin-top: var(--space-2xl); display: inline-flex; align-items: center; gap: var(--space-sm); justify-self: start; min-height: 44px; font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out); }
+  .hero__scroll:hover { color: var(--color-ink); }
+  .hero__scroll:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .hero__scroll:active { opacity: 0.75; }
+  .hero__scroll-line { width: 40px; height: 1px; background: currentColor; transform-origin: left; }
+  .hero__scroll-icon { width: 14px; height: 14px; transform: rotate(90deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hero__scroll-line { animation: scroll-line 1.2s var(--ease-out) 1.4s both; }
+  }
+  @keyframes scroll-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (max-width: 75rem) {
+    .hero__copy { grid-column: 1 / span 5; }
+    .hero__ledger { grid-column: 6 / -1; }
+  }
+  @media (max-width: 60rem) {
+    .hero { min-height: auto; padding-top: var(--space-xl); }
+    .hero__by-motto { margin-left: 0; }
+    .hero__title { margin-top: var(--space-xl); }
+    .hero__copy, .hero__ledger { grid-column: 1 / -1; }
+    .hero__copy { margin-top: var(--space-xl); }
+    .hero__ledger { margin-top: var(--space-2xl); }
+    .hero__scroll { display: none; }
+  }
+</style>

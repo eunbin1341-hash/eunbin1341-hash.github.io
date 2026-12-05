@@ -1,0 +1,217 @@
+---
+import Base from '../../layouts/Base.astro';
+import Blocks from '../../components/Blocks.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import Icon from '../../components/Icon.astro';
+import { projects, type Project } from '../../data/projects';
+import { profile } from '../../data/profile';
+import { u } from '../../lib/url';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, prev: projects[(i - 1 + projects.length) % projects.length], next: projects[(i + 1) % projects.length] },
+  }));
+}
+interface Props { p: Project; prev: Project; next: Project }
+const { p, prev, next } = Astro.props;
+const title = `${p.title} | ${profile.nameKo} 포트폴리오`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: p.title,
+  description: p.summary,
+  author: { '@type': 'Person', name: profile.nameKo, alternateName: profile.nameEn },
+  inLanguage: 'ko',
+};
+const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 'takeaway', label: '남은 것' }];
+---
+<Base page="work" title={title} description={p.summary} jsonLd={jsonLd}>
+  <article class="cs" data-case>
+    <header class="cs-head container grid">
+      <nav class="cs-crumb" aria-label="이동 경로">
+        <a class="cs-back" href={u('/#work')}><Icon name="arrow-left" class="icon" /><span>전체 프로젝트</span></a>
+      </nav>
+      <p class="cs-idx num" style={`view-transition-name: idx-${p.slug}`} aria-hidden="true">{p.index}</p>
+      <div class="cs-title">
+        <h1 style={`view-transition-name: title-${p.slug}`}>{p.title}</h1>
+        <p class="cs-sum">{p.summary}</p>
+        {p.link && (
+          <a class="btn btn--primary cs-live" href={p.link.href} target="_blank" rel="noopener noreferrer">{p.link.label}<Icon name="arrow-up-right" class="icon" /></a>
+        )}
+      </div>
+      <dl class="cs-meta">
+        {[{ label: '분야', value: p.category }, ...p.meta].map((m) => (
+          <div><dt>{m.label}</dt><dd>{m.value}</dd></div>
+        ))}
+      </dl>
+      <dl class="cs-krs">
+        {p.keyResults.map((k) => (
+          <div class="cs-kr">
+            <dt>{k.label}{k.note && <span class="cs-kr__note">{k.note}</span>}</dt>
+            <dd>{k.from && <><span class="num cs-kr__from">{k.from}</span><Icon name="arrow-right" class="icon cs-kr__arrow" /></>}<span class:list={[{ num: /^\d/.test(k.value) }, 'cs-kr__to']}>{k.value}</span></dd>
+          </div>
+        ))}
+      </dl>
+    </header>
+
+    <div class="cs-body container grid">
+      <nav class="cs-toc" aria-label="이 프로젝트의 목차">
+        <ol>
+          {tocItems.map((t, i) => (
+            <li><a href={`#${t.id}`} data-toc={t.id}><span class="num">{String(i + 1).padStart(2, '0')}</span>{t.label}</a></li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="cs-content">
+        {p.sections.map((s, i) => (
+          <section id={s.id} class="cs-sec" aria-labelledby={`${s.id}-h`}>
+            <h2 id={`${s.id}-h`}>{s.heading}</h2>
+            <div class="cs-flow">
+              <Blocks blocks={s.blocks} />
+            </div>
+          </section>
+        ))}
+        <section id="takeaway" class="cs-sec cs-take" aria-labelledby="takeaway-h">
+          <h2 id="takeaway-h">이 프로젝트에서 가져가는 것</h2>
+          <ul class="cs-take__list">
+            {p.takeaways.map((t) => <li>{t}</li>)}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <nav class="cs-next" aria-label="다른 프로젝트">
+      <div class="container grid">
+        <a class="cs-next__link cs-next__link--prev" href={u(`/work/${prev.slug}/`)}>
+          <span class="cs-next__dir"><Icon name="arrow-left" class="icon" />이전 프로젝트</span>
+          <span class="cs-next__t"><span class="num">{prev.index}</span>{prev.title}</span>
+        </a>
+        <a class="cs-next__link cs-next__link--next" href={u(`/work/${next.slug}/`)}>
+          <span class="cs-next__dir">다음 프로젝트<Icon name="arrow-right" class="icon" /></span>
+          <span class="cs-next__t"><span class="num">{next.index}</span>{next.title}</span>
+        </a>
+      </div>
+    </nav>
+  </article>
+
+  <footer class="cs-foot" slot="after">
+    <div class="container cs-foot__in">
+      <p><strong>{profile.nameKo}</strong> {profile.nameEn}, {profile.role}</p>
+      <a class="cs-foot__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <a class="cs-foot__home" href={u('/#contact')}>연락하기</a>
+    </div>
+  </footer>
+  <Lightbox slot="after" />
+</Base>
+
+<style>
+  .cs-head { padding-top: var(--space-xl); row-gap: 0; }
+  .cs-crumb { grid-column: 1 / -1; }
+  .cs-back { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; font-size: var(--text-sm); color: var(--color-ink-2); text-decoration: none; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out); }
+  .cs-back :global(svg) { width: 16px; height: 16px; transition: transform var(--dur-short) var(--ease-out); }
+  .cs-back:hover { color: var(--color-ink); }
+  .cs-back:hover :global(svg) { transform: translateX(-2px); }
+  .cs-back:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .cs-back:active { opacity: 0.75; }
+
+  .cs-idx { grid-column: 1 / span 2; margin-top: var(--space-2xl); font-size: clamp(4rem, 8vw, 8.5rem); line-height: 0.9; color: var(--color-accent); letter-spacing: -0.06em; }
+  .cs-title { grid-column: 3 / span 7; margin-top: var(--space-2xl); display: grid; gap: var(--space-md); align-content: start; }
+    .cs-title h1 { font-size: var(--text-display-s); line-height: 1.08; letter-spacing: -0.035em; max-width: 16ch; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+  .cs-sum { font-size: var(--text-lead); line-height: 1.6; color: var(--color-ink-2); max-width: 46ch; }
+  .cs-live { justify-self: start; margin-top: var(--space-sm); }
+  .cs-meta { grid-column: 10 / -1; margin-top: var(--space-2xl); align-self: start; display: grid; border-top: 1px solid var(--color-ink); }
+  .cs-meta > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); font-size: var(--text-sm); }
+  .cs-meta dt { color: var(--color-muted); }
+  .cs-meta dd { color: var(--color-ink); font-weight: 700; }
+
+  .cs-krs { grid-column: 1 / -1; margin-top: var(--space-3xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-ink); border-bottom: 1px solid var(--color-rule); }
+  .cs-kr { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-sm); padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; }
+  .cs-kr + .cs-kr { border-left: 1px solid var(--color-rule); padding-left: var(--space-lg); }
+  .cs-kr dt { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 30ch; }
+  .cs-kr__note { display: block; color: var(--color-muted); }
+  .cs-kr dd { display: flex; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; }
+  .cs-kr__from { font-size: 1.125rem; color: var(--color-muted); text-decoration: line-through; text-decoration-color: var(--color-rule-strong); }
+  .cs-kr__arrow { width: 18px; height: 18px; color: var(--color-muted); align-self: center; }
+  .cs-kr__to { font-size: clamp(2rem, 2.6vw, 2.75rem); line-height: 1; color: var(--color-ink); font-weight: 700; letter-spacing: -0.02em; }
+  .cs-kr__to.num { font-weight: 500; }
+  .cs-kr:first-child .cs-kr__to { color: var(--color-accent); }
+
+  .cs-body { margin-top: var(--space-4xl); }
+  .cs-toc { grid-column: 1 / span 2; }
+  .cs-toc ol { position: sticky; top: calc(var(--nav-h) + var(--space-xl)); display: grid; gap: var(--space-2xs); }
+  .cs-toc a { display: flex; align-items: center; gap: var(--space-sm); min-height: 36px; font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out); }
+  .cs-toc a .num { font-size: 0.75rem; color: var(--color-rule-strong); transition: color var(--dur-short) var(--ease-out); }
+  .cs-toc a:hover { color: var(--color-ink); }
+  .cs-toc a[aria-current="true"] { color: var(--color-ink); font-weight: 700; }
+  .cs-toc a[aria-current="true"] .num { color: var(--color-accent); }
+  .cs-toc a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .cs-toc a:active { opacity: 0.75; }
+
+  .cs-content { grid-column: 3 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-gap-s); min-width: 0; }
+  .cs-sec { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: var(--space-lg); align-content: start; scroll-margin-top: calc(var(--nav-h) + var(--space-lg)); }
+  .cs-sec { padding-top: var(--space-lg); border-top: 1px solid var(--color-ink); }
+  .cs-sec h2 { font-size: clamp(1.625rem, 1.5vw + 1rem, 2.25rem); line-height: 1.25; letter-spacing: -0.03em; max-width: 24ch; }
+  .cs-flow { display: grid; gap: var(--space-xl); margin-top: var(--space-sm); max-width: 62rem; }
+  .cs-take__list { display: grid; gap: var(--space-md); max-width: 62ch; }
+  .cs-take__list li { font-size: var(--text-lead); line-height: 1.65; color: var(--color-ink); padding-left: var(--space-xl); position: relative; }
+  .cs-take__list li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 16px; height: 2px; background: var(--color-accent); }
+
+  .cs-next { margin-top: var(--section-gap); border-top: 1px solid var(--color-ink); }
+  .cs-next__link { grid-column: span 6; display: grid; gap: var(--space-sm); padding-block: var(--space-2xl); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); transition: background-color var(--dur-short) var(--ease-out); }
+  .cs-next__link--next { text-align: right; justify-items: end; border-left: 1px solid var(--color-rule); padding-left: var(--space-lg); }
+  .cs-next__link:hover { background: var(--color-paper-2); }
+  .cs-next__link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .cs-next__link:active { background: var(--color-paper-3); }
+  .cs-next__dir { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+  .cs-next__dir :global(svg) { width: 16px; height: 16px; }
+  .cs-next__t { display: flex; gap: var(--space-md); align-items: baseline; font-size: clamp(1.375rem, 1.4vw + 0.9rem, 2.25rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+  .cs-next__t .num { font-size: 0.55em; color: var(--color-accent); font-weight: 500; }
+  .cs-next__link:hover .cs-next__t { color: var(--color-ink); }
+
+  .cs-foot { margin-top: 0; background: var(--color-night); color: var(--color-night-muted); }
+  .cs-foot__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-xl); padding-block: var(--space-xl); font-size: var(--text-sm); }
+  .cs-foot strong { color: var(--color-night-ink); }
+  .cs-foot a { color: var(--color-night-ink); text-decoration: underline; text-decoration-color: var(--color-night-rule); text-underline-offset: 0.2em; min-height: 44px; display: inline-flex; align-items: center; border-radius: var(--radius-card); }
+  .cs-foot a:hover { color: var(--color-night-accent); }
+  .cs-foot a:focus-visible { outline: 2px solid var(--color-night-accent); outline-offset: 2px; }
+  .cs-foot__mail { margin-left: auto; }
+
+  @media (max-width: 75rem) {
+    .cs-title { grid-column: 3 / span 6; }
+    .cs-meta { grid-column: 9 / -1; }
+  }
+  @media (max-width: 60rem) {
+    .cs-idx { grid-column: 1 / -1; margin-top: var(--space-xl); font-size: 4rem; }
+    .cs-title, .cs-meta { grid-column: 1 / -1; }
+    .cs-title { margin-top: var(--space-md); }
+    .cs-meta { margin-top: var(--space-2xl); }
+    .cs-krs { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-2xl); }
+    .cs-kr, .cs-kr + .cs-kr { border-left: 0; padding-left: 0; border-bottom: 1px solid var(--color-rule); }
+    .cs-toc { grid-column: 1 / -1; position: sticky; top: var(--nav-h); z-index: var(--z-sticky); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
+    .cs-toc ol { position: static; display: flex; gap: var(--space-lg); overflow-x: auto; scrollbar-width: none; }
+    .cs-toc ol::-webkit-scrollbar { display: none; }
+    .cs-toc li { flex-shrink: 0; }
+    .cs-toc a { min-height: 48px; white-space: nowrap; }
+    .cs-toc a[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--color-accent); }
+    .cs-sec { scroll-margin-top: calc(var(--nav-h) + 64px); }
+    .cs-body { margin-top: var(--space-2xl); row-gap: var(--space-2xl); }
+    .cs-content { grid-column: 1 / -1; gap: var(--space-3xl); }
+    .cs-next__link { grid-column: 1 / -1; }
+    .cs-next__link--next { border-left: 0; border-top: 1px solid var(--color-rule); padding-left: 0; }
+    .cs-foot__mail { margin-left: 0; }
+  }
+</style>
+
+<script>
+  // 목차 현재 위치 표시
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+  const secs = links.map((l) => document.getElementById(l.dataset.toc!)).filter(Boolean) as HTMLElement[];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) links.forEach((l) => (l.dataset.toc === e.target.id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+    });
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  secs.forEach((s) => io.observe(s));
+</script>

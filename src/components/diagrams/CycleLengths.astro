@@ -1,0 +1,45 @@
+---
+// P01 설계: 고객사마다 다른 사이클 길이와 관리 주기 (12개월 축)
+const months = Array.from({ length: 12 }, (_, i) => `${i + 1}월`);
+const rows = [
+  { tag: 'S사', accent: true, label: '연간(12개월) 사이클 × 4회차', span: 12, rounds: 4 },
+  { tag: '예시', label: '반기(6개월) 사이클 × 6회차', span: 6, rounds: 6, rest: '다음 반기는 별도 사이클' },
+  { tag: '예시', label: '연간(12개월) 사이클 × 2회차', span: 12, rounds: 2 },
+];
+---
+<div class="dg dg-well cl diagram" role="img" aria-label="S사는 연간 사이클에 4회차, 다른 예시는 반기 사이클에 6회차, 연간 사이클에 2회차로 같은 구조 안에서 관리 주기를 다르게 설정">
+  <div class="dg-scroll">
+    <div class="cl__inner">
+      <div class="cl__row cl__axis"><span></span><div class="cl__months">{months.map((m) => <span>{m}</span>)}</div></div>
+      {rows.map((r) => (
+        <div class="cl__row">
+          <span class="cl__lab"><span class:list={['dg-chip', { 'dg-chip--accent': r.accent }]}>{r.tag}</span><span>{r.label}</span></span>
+          <div class="cl__track">
+            <div class:list={['cl__cycle', { 'is-accent': r.accent }]} style={`grid-column: span ${r.span}; grid-template-columns: repeat(${r.rounds}, minmax(0, 1fr));`}>
+              {Array.from({ length: r.rounds }, (_, i) => <span class="cl__round">{i + 1}회차</span>)}
+            </div>
+            {r.rest && <div class="cl__rest" style={`grid-column: span ${12 - r.span};`}>{r.rest}</div>}
+          </div>
+        </div>
+      ))}
+      <div class="cl__legend"><span><span class="cl__k cl__k--cycle"></span>굵은 테두리 = 사이클 1개</span><span><span class="cl__k cl__k--round"></span>회차 (리뷰 1회씩 생성)</span></div>
+    </div>
+  </div>
+</div>
+<style>
+  .cl__inner { min-width: 680px; display: grid; gap: var(--space-sm); }
+  .cl__row { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: var(--space-md); align-items: center; }
+  .cl__months, .cl__track { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xs); }
+  .cl__months span { font-size: 0.6875rem; color: var(--color-muted); text-align: center; }
+  .cl__lab { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-xs); color: var(--color-ink); font-weight: 700; }
+  .cl__cycle { display: grid; gap: var(--space-2xs); padding: var(--space-2xs); border: 2px solid var(--color-ink); border-radius: 4px; }
+  .cl__cycle.is-accent { border-color: var(--color-accent); }
+  .cl__round { display: grid; place-items: center; min-height: 34px; background: var(--color-paper-3); border-radius: 2px; font-size: var(--text-xs); color: var(--color-ink-2); }
+  .cl__cycle.is-accent .cl__round { background: var(--color-accent-soft); color: var(--color-ink); }
+  .cl__rest { display: grid; place-items: center; border: 1.5px dashed var(--color-rule-strong); border-radius: 4px; font-size: var(--text-xs); color: var(--color-muted); }
+  .cl__legend { display: flex; gap: var(--space-xl); margin-top: var(--space-xs); padding-left: calc(13.5rem + var(--space-md)); font-size: var(--text-xs); color: var(--color-muted); }
+  .cl__legend > span { display: inline-flex; align-items: center; gap: var(--space-xs); }
+  .cl__k { display: inline-block; width: 24px; height: 14px; border-radius: 2px; }
+  .cl__k--cycle { border: 2px solid var(--color-ink); }
+  .cl__k--round { background: var(--color-paper-3); }
+</style>

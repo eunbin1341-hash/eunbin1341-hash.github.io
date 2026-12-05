@@ -1,0 +1,182 @@
+---
+// 상세 페이지 콘텐츠 블록 렌더러. 블록 타입은 src/data/projects.ts 참고.
+import Diagram from './diagrams/Diagram.astro';
+import Icon from './Icon.astro';
+import type { Block } from '../data/projects';
+import { u } from '../lib/url';
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+---
+{blocks.map((b) => {
+  switch (b.type) {
+    case 'lead': return <p class="b-lead">{b.text}</p>;
+    case 'p': return <p class="b-p">{b.text}</p>;
+    case 'h3': return <h3 class="b-h3">{b.text}</h3>;
+    case 'list': return <ul class="b-list">{b.items.map((t) => <li>{t}</li>)}</ul>;
+    case 'quote': return (
+      <figure class="b-quote">
+        <blockquote><p>{b.text}</p></blockquote>
+        <figcaption>{b.who}</figcaption>
+      </figure>
+    );
+    case 'decision': return <p class="b-decision"><span class="b-decision__mark" aria-hidden="true"></span><span>{b.text}</span></p>;
+    case 'compare': return (
+      <div class="b-wide">
+        <div class="b-compare">
+          {b.options.map((o) => (
+            <div class:list={['b-opt', { 'is-chosen': o.chosen }]}>
+              <p class="b-opt__head"><span class="b-opt__name">{o.name}</span>{o.chosen && <span class="dg-chip dg-chip--accent">선택</span>}</p>
+              <p class="b-opt__title">{o.title}</p>
+              <ul class="b-list b-list--tight">{o.points.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <p class="b-decision"><span class="b-decision__mark" aria-hidden="true"></span><span>{b.verdict}</span></p>
+      </div>
+    );
+    case 'table': return (
+      <div class="b-wide b-table-wrap">
+        <table class="b-table">
+          <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{b.rows.map((r) => <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+        </table>
+      </div>
+    );
+    case 'figure': return (
+      <figure class:list={['b-wide', 'b-figure', { 'b-figure--two': b.images.length > 1 }]}>
+        <div class="b-figure__grid">
+          {b.images.map((im) => (
+            <button class="b-zoom" type="button" data-zoom={u(im.src)} data-zoom-alt={im.alt} data-zoom-w={im.width} data-zoom-h={im.height} aria-label={`크게 보기: ${im.alt}`}>
+              <img src={u(im.src)} width={im.width} height={im.height} alt={im.alt} loading="lazy" decoding="async" />
+              <span class="b-zoom__hint" aria-hidden="true"><Icon name="expand" class="icon" /></span>
+            </button>
+          ))}
+        </div>
+        <figcaption class="caption">{b.caption}</figcaption>
+      </figure>
+    );
+    case 'diagram': return (
+      <figure class="b-wide b-diagram">
+        <Diagram k={b.key} />
+        {b.caption && <figcaption class="caption">{b.caption}</figcaption>}
+      </figure>
+    );
+    case 'steps': return (
+      <ol class="b-wide b-steps">
+        {b.items.map((s, i) => (
+          <li class="b-step">
+            <span class="b-step__n num">Step {i + 1}</span>
+            <div class="b-step__body">
+              <h3 class="b-step__t">{s.title}</h3>
+              <p>{s.text}</p>
+              {s.outcome && <p class="b-step__out"><span class="b-decision__mark" aria-hidden="true"></span>{s.outcome}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    );
+    case 'lessons': return (
+      <ol class="b-wide b-lessons">
+        {b.items.map((l, i) => (
+          <li>
+            <span class="b-lessons__n num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{l.title}</h3>
+            <p>{l.text}</p>
+          </li>
+        ))}
+      </ol>
+    );
+    case 'note': return (
+      <aside class="b-wide b-note">
+        <p class="b-note__title">{b.title}</p>
+        <ul class="b-list b-list--tight">{b.items.map((t) => <li>{t}</li>)}</ul>
+        {b.next && <p class="b-note__next">{b.next}</p>}
+      </aside>
+    );
+    case 'defs': return (
+      <dl class="b-wide b-defs">
+        {b.items.map((d) => (
+          <div class:list={['b-def', { 'is-accent': d.accent }]}>
+            <dt>{d.term}{d.tag && <span class:list={['dg-chip', { 'dg-chip--accent': d.accent }]}>{d.tag}</span>}</dt>
+            <dd><ul class="b-list b-list--tight">{d.points.map((t) => <li>{t}</li>)}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
+})}
+
+<style>
+  .b-lead { font-size: var(--text-lead); line-height: 1.7; color: var(--color-ink); max-width: 60ch; }
+  .b-p { color: var(--color-ink-2); max-width: 65ch; font-size: 1.0625rem; line-height: 1.75; }
+  .b-h3 { font-size: 1.25rem; letter-spacing: -0.02em; margin-top: var(--space-xl); max-width: 36ch; }
+  .b-list { display: grid; gap: var(--space-sm); max-width: 65ch; }
+  .b-list li { position: relative; padding-left: var(--space-lg); color: var(--color-ink-2); line-height: 1.7; }
+  .b-list li::before { content: ""; position: absolute; left: 2px; top: 0.85em; width: 8px; height: 1px; background: var(--color-ink); }
+  .b-list--tight { gap: var(--space-xs); }
+  .b-list--tight li { font-size: 0.9375rem; line-height: 1.6; }
+
+  .b-quote { margin-block: var(--space-md); padding-left: var(--space-xl); position: relative; max-width: 52ch; }
+  .b-quote::before { content: "“"; position: absolute; left: -4px; top: -0.35em; font-size: 4rem; line-height: 1; font-weight: 800; color: var(--color-accent); }
+  .b-quote blockquote { margin: 0; }
+  .b-quote blockquote p { font-size: clamp(1.25rem, 0.8vw + 1rem, 1.625rem); font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; color: var(--color-ink); }
+  .b-quote figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+
+  .b-decision { display: flex; gap: var(--space-sm); align-items: baseline; font-weight: 700; color: var(--color-ink); font-size: 1.0625rem; line-height: 1.65; max-width: 62ch; }
+  .b-decision__mark { flex-shrink: 0; width: 10px; height: 10px; background: var(--color-accent); border-radius: 50%; transform: translateY(-1px); }
+
+  .b-wide { max-width: none; }
+  .b-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-bottom: var(--space-lg); }
+  .b-opt { display: grid; align-content: start; gap: var(--space-sm); padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+  .b-opt.is-chosen { border-color: var(--color-ink); border-width: 1.5px; }
+  .b-opt__head { display: flex; justify-content: space-between; align-items: center; }
+  .b-opt__name { font-size: var(--text-sm); color: var(--color-muted); }
+  .b-opt.is-chosen .b-opt__name { color: var(--color-accent); }
+  .b-opt__title { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; color: var(--color-ink); }
+
+  .b-table-wrap { overflow-x: auto; }
+  .b-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+  .b-table th, .b-table td { text-align: left; vertical-align: top; padding: var(--space-md) var(--space-lg) var(--space-md) 0; border-bottom: 1px solid var(--color-rule); line-height: 1.6; }
+  .b-table thead th { font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); border-bottom-color: var(--color-ink); white-space: nowrap; }
+  .b-table tbody th { font-weight: 700; color: var(--color-ink); min-width: 10rem; }
+  .b-table td { color: var(--color-ink-2); }
+
+  .b-figure__grid { display: grid; gap: var(--space-md); }
+  .b-figure--two .b-figure__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .b-zoom { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); cursor: zoom-in; overflow: hidden; }
+  .b-zoom img { width: 100%; height: auto; }
+  .b-zoom__hint { position: absolute; right: var(--space-sm); bottom: var(--space-sm); display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-card); background: var(--color-ink); color: var(--color-paper); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+  .b-zoom__hint :global(svg) { width: 18px; height: 18px; }
+  .b-zoom:hover .b-zoom__hint, .b-zoom:focus-visible .b-zoom__hint { opacity: 1; }
+  .b-zoom:hover { border-color: var(--color-rule-strong); }
+  .b-zoom:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  .b-zoom:active { opacity: 0.9; }
+
+  .b-steps { display: grid; border-top: 1px solid var(--color-ink); }
+  .b-step { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-xl); border-bottom: 1px solid var(--color-rule); }
+  .b-step__n { font-size: var(--text-sm); color: var(--color-accent); padding-top: 4px; white-space: nowrap; }
+  .b-step__body { display: grid; gap: var(--space-sm); }
+  .b-step__t { font-size: 1.25rem; letter-spacing: -0.02em; }
+  .b-step__body p { color: var(--color-ink-2); max-width: 62ch; line-height: 1.75; }
+  .b-step__out { display: flex; gap: var(--space-sm); align-items: baseline; color: var(--color-ink) !important; font-weight: 700; }
+
+  .b-lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap-columns); border-top: 1px solid var(--color-ink); margin-top: var(--space-lg); }
+  .b-lessons li { display: grid; gap: var(--space-xs); align-content: start; padding-block: var(--space-xl); border-bottom: 1px solid var(--color-rule); }
+  .b-lessons__n { font-size: var(--text-sm); color: var(--color-accent); }
+  .b-lessons h3 { font-size: 1.1875rem; letter-spacing: -0.02em; max-width: 24ch; }
+  .b-lessons p { color: var(--color-ink-2); font-size: 0.9375rem; line-height: 1.7; max-width: 46ch; }
+
+  .b-note { display: grid; gap: var(--space-md); padding: var(--space-xl); background: var(--color-paper-2); border-radius: var(--radius-card); }
+  .b-note__title { font-weight: 800; letter-spacing: -0.02em; font-size: 1.125rem; color: var(--color-ink); }
+  .b-note__next { font-weight: 700; color: var(--color-accent); font-size: 0.9375rem; padding-top: var(--space-md); border-top: 1px solid var(--color-rule-strong); }
+
+  .b-defs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+  .b-def { padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); display: grid; gap: var(--space-md); align-content: start; }
+  .b-def.is-accent { border-color: var(--color-accent); }
+  .b-def dt { display: flex; align-items: center; gap: var(--space-sm); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+
+  @media (max-width: 60rem) {
+    .b-compare, .b-defs, .b-lessons, .b-figure--two .b-figure__grid { grid-template-columns: minmax(0, 1fr); }
+    .b-step { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  }
+</style>

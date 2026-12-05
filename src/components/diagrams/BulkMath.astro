@@ -1,0 +1,29 @@
+---
+// P02 문제: 단건 등록 시 750건 → 일괄 등록 시 15회
+---
+<div class="dg bm diagram" role="img" aria-label="캘린더 50개 곱하기 일정 15개는 단건 등록 750건. 일괄 등록은 1회 최대 50건씩 15회 업로드">
+  <div class="bm__eq bm__before">
+    <span class="bm__term"><span class="num bm__v">50</span><span class="dg-label">캘린더</span></span>
+    <span class="bm__op" aria-hidden="true">×</span>
+    <span class="bm__term"><span class="num bm__v">15</span><span class="dg-label">일정</span></span>
+    <span class="bm__op" aria-hidden="true">=</span>
+    <span class="bm__term bm__res"><span class="num bm__v">750</span><span class="dg-label">건 단건 수작업</span></span>
+  </div>
+  <div class="bm__eq bm__after">
+    <span class="bm__term"><span class="num bm__v">750</span><span class="dg-label">건</span></span>
+    <span class="bm__op" aria-hidden="true">÷</span>
+    <span class="bm__term"><span class="num bm__v">50</span><span class="dg-label">건 (1회 최대)</span></span>
+    <span class="bm__op" aria-hidden="true">=</span>
+    <span class="bm__term bm__res"><span class="num bm__v">15</span><span class="dg-label">회 시트 업로드</span></span>
+  </div>
+</div>
+<style>
+  .bm { display: grid; border-top: 1px solid var(--color-ink); }
+  .bm__eq { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-sm) var(--space-lg); padding-block: var(--space-lg); }
+  .bm__eq + .bm__eq { border-top: 1px solid var(--color-rule); }
+  .bm__term { display: grid; gap: var(--space-2xs); }
+  .bm__v { font-size: clamp(2rem, 3vw, 3rem); line-height: 1; color: var(--color-ink); }
+  .bm__before .bm__res .bm__v { color: var(--color-muted); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--color-rule-strong); }
+  .bm__after .bm__res .bm__v { color: var(--color-accent); }
+  .bm__op { font-size: 1.5rem; color: var(--color-muted); padding-bottom: 1.4rem; }
+</style>

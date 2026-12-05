@@ -1,0 +1,132 @@
+---
+import Icon from './Icon.astro';
+import Cover from './Cover.astro';
+import { projects } from '../data/projects';
+import { u } from '../lib/url';
+---
+<section id="work" class="section section--loose work" aria-labelledby="work-title">
+  <div class="container grid">
+    <header class="section-head" data-reveal>
+      <h2 id="work-title">반복을 구조로 없앤 세 개의 프로젝트</h2>
+      <p>요청을 그대로 받아 적지 않고, 반복이 생기는 이유를 찾아 제품의 구조를 바꾼 기록입니다.</p>
+    </header>
+
+    <ol class="work__list" data-work>
+      {projects.map((p, i) => (
+        <li class="work__item" data-work-item={p.slug}>
+          <a class="work__row" href={u(`/work/${p.slug}/`)} data-work-link={p.slug} aria-describedby={`work-sum-${p.slug}`}>
+            <span class="work__idx num" style={`view-transition-name: idx-${p.slug}`}>{p.index}</span>
+            <span class="work__main">
+              <span class="work__title" style={`view-transition-name: title-${p.slug}`}>{p.title}</span>
+              <span class="work__cat">{p.category}</span>
+              <span class="work__meta"><span class="work__seg">{p.meta[0].value}</span><span class="work__seg">{p.meta[1].value}</span></span>
+            </span>
+            <span class="work__fig">
+              <span class="num work__from">{p.ledger.fromText}</span>
+              <Icon name="arrow-right" class="icon work__arrow" />
+              <span class="num work__to">{p.ledger.toText}</span>
+            </span>
+            <Icon name="arrow-up-right" class="icon work__go" />
+          </a>
+          <div class="work__inline">
+            <Cover p={p} />
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="work__preview" aria-hidden="true" data-work-preview>
+      {projects.map((p, i) => (
+        <div class:list={['work__panel', { 'is-active': i === 0 }]} data-panel={p.slug}>
+          <div class="work__cover"><Cover p={p} /></div>
+          <p class="work__sum" id={`work-sum-${p.slug}`}>{p.summary}</p>
+          <dl class="work__krs">
+            {p.keyResults.slice(0, 2).map((k) => (
+              <div class="work__kr">
+                <dt>{k.label}</dt>
+                <dd class="num">{k.from && <span class="work__kr-from">{k.from}</span>}{k.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+<style>
+  .work__list { grid-column: 1 / span 6; border-top: 1px solid var(--color-ink); align-self: start; }
+  .work__item { border-bottom: 1px solid var(--color-rule); }
+  .work__row { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto 20px; column-gap: var(--space-lg); align-items: center; padding: var(--space-xl) var(--space-xs); color: var(--color-ink); text-decoration: none; border-radius: var(--radius-card); transition: background-color var(--dur-short) var(--ease-out); }
+  .work__row:hover, .work__item.is-active .work__row { background: var(--color-paper-2); }
+  .work__row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .work__row:active { background: var(--color-paper-3); }
+  .work__idx { align-self: start; font-size: 2rem; line-height: 1; color: var(--color-rule-strong); transition: color var(--dur-short) var(--ease-out); }
+  .work__row:hover .work__idx, .work__item.is-active .work__idx { color: var(--color-accent); }
+  .work__main { display: grid; gap: var(--space-2xs); min-width: 0; }
+  .work__cat { font-size: var(--text-sm); color: var(--color-ink-2); margin-top: var(--space-2xs); }
+  .work__title { font-size: clamp(1.375rem, 1vw + 1rem, 1.875rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+  .work__meta { display: grid; justify-items: start; gap: 0; font-size: var(--text-sm); color: var(--color-muted); }
+  .work__seg { white-space: nowrap; }
+  .work__fig { display: inline-flex; align-items: baseline; gap: var(--space-xs); white-space: nowrap; }
+  .work__from { font-size: var(--text-sm); color: var(--color-muted); text-decoration: line-through; }
+  .work__arrow { width: 14px; height: 14px; color: var(--color-muted); align-self: center; }
+  .work__to { font-size: 1.375rem; color: var(--color-ink); }
+  .work__go { width: 20px; height: 20px; color: var(--color-muted); transition: transform var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+  .work__row:hover .work__go, .work__row:focus-visible .work__go { color: var(--color-accent); transform: translate(2px, -2px); }
+  .work__inline { display: none; }
+
+  .work__preview { grid-column: 8 / -1; position: sticky; top: calc(var(--nav-h) + var(--space-xl)); align-self: start; }
+  .work__panel { display: grid; gap: var(--space-lg); }
+  :global(.js) .work__panel:not(.is-active) { display: none; }
+  :global(.js) .work__panel.is-active { animation: work-in var(--dur-long) var(--ease-out); }
+  @keyframes work-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .work__panel.is-active { animation: none; } }
+  .work__cover { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-xl); min-height: 380px; display: grid; align-items: center; overflow: hidden; }
+  .work__sum { font-size: var(--text-md); color: var(--color-ink-2); max-width: 52ch; }
+  .work__krs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--color-rule); }
+  .work__kr { display: grid; gap: var(--space-2xs); padding: var(--space-md) var(--space-md) 0 0; }
+  .work__kr + .work__kr { border-left: 1px solid var(--color-rule); padding-left: var(--space-md); }
+  .work__kr dt { font-size: var(--text-sm); color: var(--color-muted); order: 2; }
+  .work__kr dd { font-size: 1.75rem; color: var(--color-ink); order: 1; display: flex; align-items: baseline; gap: var(--space-xs); }
+  .work__kr-from { font-size: var(--text-sm); color: var(--color-muted); text-decoration: line-through; }
+
+  @media (max-width: 75rem) {
+    .work__row { grid-template-columns: 3rem minmax(0, 1fr) 20px; row-gap: var(--space-md); }
+    .work__fig { grid-column: 2; grid-row: 2; }
+    .work__go { grid-column: 3; grid-row: 1; align-self: start; }
+  }
+  @media (max-width: 60rem) {
+    .work__list { grid-column: 1 / -1; }
+    .work__preview { display: none; }
+    .work__row { grid-template-columns: 2.5rem minmax(0, 1fr) 20px; row-gap: var(--space-md); padding-block: var(--space-lg); }
+    .work__fig { grid-column: 2; grid-row: 2; }
+    .work__go { grid-column: 3; grid-row: 1; align-self: start; }
+    .work__idx { font-size: 1.5rem; }
+    .work__meta { flex-direction: column; align-items: start; gap: 0; }
+      .work__inline { display: block; padding-bottom: var(--space-xl); }
+    .work__inline :global(.cover) { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-md); }
+    .work__item.is-active .work__row { background: none; }
+  }
+</style>
+
+<script>
+  // 데스크톱: 행에 마우스를 올리거나 포커스하면 오른쪽 미리보기가 바뀐다 (사용자 주도).
+  const list = document.querySelector<HTMLElement>('[data-work]');
+  const preview = document.querySelector<HTMLElement>('[data-work-preview]');
+  if (list && preview) {
+    const items = [...list.querySelectorAll<HTMLElement>('[data-work-item]')];
+    const panels = [...preview.querySelectorAll<HTMLElement>('[data-panel]')];
+    const show = (slug: string) => {
+      items.forEach((it) => it.classList.toggle('is-active', it.dataset.workItem === slug));
+      panels.forEach((p) => p.classList.toggle('is-active', p.dataset.panel === slug));
+    };
+    items.forEach((it) => {
+      const slug = it.dataset.workItem!;
+      it.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType === 'mouse') show(slug); });
+      it.addEventListener('focusin', () => show(slug));
+    });
+    show(items[0].dataset.workItem!);
+  }
+</script>

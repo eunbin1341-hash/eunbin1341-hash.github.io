@@ -1,0 +1,36 @@
+---
+// P03 배경: 기획서 작성 → N번째 검수와 수정 → AI 사전 검수 + 3가지 검수 기준
+---
+<div class="dg dg-well rp diagram" role="img" aria-label="기획서를 작성하면 N번째 검수와 수정사항이 반복되던 흐름을, 논리 흐름, 실현 가능성, 보고용 요약 세 기준의 AI 사전 검수로 해결">
+  <ol class="rp__flow">
+    <li class="rp__n rp__n--dashed"><span class="dg-strong">기획서 작성</span></li>
+    <li class="rp__n rp__n--loop">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M31 14a12 12 0 1 0 2 9" /><path d="M33 7v8h-8" /></svg>
+      <span class="dg-strong">N번째 검수와<br />수정사항 발생</span>
+      <span class="dg-label">평균 3회</span>
+    </li>
+    <li class="rp__n rp__n--ai"><span class="dg-strong">AI 기반 사전 검수로 해결</span></li>
+  </ol>
+  <ul class="rp__crit">
+    <li><span class="num dg-accent">1</span><span>논리 흐름 오류</span></li>
+    <li><span class="num dg-accent">2</span><span>실현 불가 항목</span></li>
+    <li><span class="num dg-accent">3</span><span>보고용(공유) 요약 누락</span></li>
+  </ul>
+</div>
+<style>
+  .rp { display: grid; gap: var(--space-xl); }
+  .rp__flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl); position: relative; }
+  .rp__flow::before { content: ""; position: absolute; left: 12%; right: 12%; top: 50%; height: 1px; background: var(--color-rule-strong); }
+  .rp__n { position: relative; display: grid; justify-items: center; align-content: center; gap: var(--space-2xs); min-height: 120px; padding: var(--space-md); text-align: center; background: var(--color-paper); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); font-size: var(--text-sm); }
+  .rp__n--dashed { border-style: dashed; }
+  .rp__n--loop svg { width: 34px; height: 34px; fill: none; stroke: var(--color-ink); stroke-width: 2.2; }
+  .rp__n--ai { background: var(--color-ink); border-color: var(--color-ink); }
+  .rp__n--ai .dg-strong { color: var(--color-paper); }
+  .rp__crit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); border-top: 1px solid var(--color-rule-strong); padding-top: var(--space-md); }
+  .rp__crit li { display: flex; gap: var(--space-sm); align-items: baseline; color: var(--color-ink); font-weight: 700; font-size: var(--text-sm); }
+  @media (max-width: 40rem) {
+    .rp__flow, .rp__crit { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+    .rp__flow::before { display: none; }
+    .rp__n { min-height: 72px; }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import type { DiagramKey } from '../../data/projects';
+import CycleProblem from './CycleProblem.astro';
+import CycleBeforeAfter from './CycleBeforeAfter.astro';
+import CycleLengths from './CycleLengths.astro';
+import BulkMath from './BulkMath.astro';
+import UploadFlow from './UploadFlow.astro';
+import CopyStructure from './CopyStructure.astro';
+import CopyResult from './CopyResult.astro';
+import ReviewPipeline from './ReviewPipeline.astro';
+import ReviewLoop from './ReviewLoop.astro';
+interface Props { k: DiagramKey; compact?: boolean }
+const { k, compact = false } = Astro.props;
+---
+{k === 'cycle-problem' && <CycleProblem />}
+{k === 'cycle-before-after' && <CycleBeforeAfter compact={compact} />}
+{k === 'cycle-lengths' && <CycleLengths />}
+{k === 'bulk-math' && <BulkMath />}
+{k === 'upload-flow' && <UploadFlow compact={compact} />}
+{k === 'copy-structure' && <CopyStructure />}
+{k === 'copy-result' && <CopyResult />}
+{k === 'review-pipeline' && <ReviewPipeline />}
+{k === 'review-loop' && <ReviewLoop />}

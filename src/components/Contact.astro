@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+import { profile, closing } from '../data/profile';
+---
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="container grid">
+    <div class="contact__msg" data-reveal>
+      <h2 id="contact-title" class="contact__title">{closing.heading}</h2>
+      {closing.lines.map((l) => <p class="contact__line">{l}</p>)}
+      <p class="contact__sign">{profile.headline.join(' ')}, {profile.nameKo}</p>
+    </div>
+
+    <div class="contact__card" data-reveal style="--i:1">
+      <p class="contact__label">이메일</p>
+      <a class="contact__email" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <div class="contact__actions">
+        <button class="cbtn" type="button" data-copy={profile.email}>
+          <Icon name="copy" class="icon" /><span data-copy-label>이메일 주소 복사</span>
+        </button>
+        <a class="cbtn" href={`mailto:${profile.email}?subject=${encodeURIComponent('[포트폴리오] 표은빈 님께 연락드립니다')}`}>
+          <Icon name="mail" class="icon" /><span>메일 쓰기</span>
+        </a>
+      </div>
+      <p class="contact__status" role="status" aria-live="polite" data-copy-status></p>
+      {profile.showPhone && profile.phone && (
+        <p class="contact__phone"><span class="contact__label">전화</span><a href={`tel:${profile.phone.replace(/\./g, '')}`} class="num">{profile.phone}</a></p>
+      )}
+    </div>
+
+    <footer class="contact__foot">
+      <p><strong>{profile.nameKo}</strong> {profile.nameEn}, {profile.role}</p>
+      <p class="contact__motto">{profile.motto}</p>
+      <button class="contact__top" type="button" data-top>
+        <span>맨 위로</span><Icon name="arrow-up" class="icon" />
+      </button>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .contact { margin-top: 0; padding-block: var(--section-gap) var(--space-xl); background: var(--color-night); color: var(--color-night-ink); }
+  .contact ::selection { background: var(--color-night-accent); color: var(--color-night); }
+  .contact__msg { grid-column: 1 / span 7; display: grid; gap: var(--space-lg); align-content: start; }
+  .contact__sign { font-size: var(--text-sm); color: var(--color-night-muted); padding-top: var(--space-md); border-top: 1px solid var(--color-night-rule); max-width: 44ch; }
+  .contact__title { font-size: var(--text-display-s); line-height: 1.08; letter-spacing: -0.035em; color: var(--color-night-ink); max-width: 14ch; }
+  .contact__line { font-size: var(--text-lead); line-height: 1.65; color: var(--color-night-muted); max-width: 44ch; }
+  .contact__line:first-of-type { color: var(--color-night-ink); }
+  .contact__card { grid-column: 8 / -1; align-self: end; display: grid; gap: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--color-night-ink); }
+  .contact__label { font-size: var(--text-sm); color: var(--color-night-muted); }
+  .contact__email { font-size: clamp(1.125rem, 0.9vw + 0.8rem, 1.625rem); font-weight: 800; letter-spacing: -0.02em; color: var(--color-night-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--color-night-rule); white-space: nowrap; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+  .contact__email:hover { color: var(--color-night-accent); text-decoration-color: currentColor; }
+  .contact__email:focus-visible, .cbtn:focus-visible, .contact__top:focus-visible, .contact__phone a:focus-visible { outline: 2px solid var(--color-night-accent); outline-offset: 3px; }
+  .contact__email:active { opacity: 0.8; }
+  .contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+  .cbtn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-night-rule); border-radius: var(--radius-card); background: transparent; color: var(--color-night-ink); font-size: 0.9375rem; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+  .cbtn :global(svg) { width: 18px; height: 18px; }
+  .cbtn:hover { background: var(--color-night-2); border-color: var(--color-night-muted); }
+  .cbtn:active { transform: translateY(1px); }
+  .cbtn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .cbtn.is-done { border-color: var(--color-night-accent); }
+  .contact__status { min-height: 1.5em; font-size: var(--text-sm); color: var(--color-night-accent); }
+  .contact__phone { display: flex; gap: var(--space-md); align-items: baseline; }
+  .contact__phone a { color: var(--color-night-ink); text-decoration: none; border-radius: var(--radius-card); }
+  .contact__phone a:hover { color: var(--color-night-accent); }
+  .contact__foot { grid-column: 1 / -1; margin-top: var(--space-4xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-night-rule); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); font-size: var(--text-sm); color: var(--color-night-muted); }
+  .contact__foot strong { color: var(--color-night-ink); }
+  .contact__motto { margin-right: auto; }
+  .contact__top { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); background: none; border: 1px solid var(--color-night-rule); border-radius: var(--radius-card); color: var(--color-night-ink); font-size: var(--text-sm); font-weight: 700; cursor: pointer; transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+  .contact__top :global(svg) { width: 16px; height: 16px; }
+  .contact__top:hover { border-color: var(--color-night-muted); background: var(--color-night-2); }
+  .contact__top:active { transform: translateY(1px); }
+  @media (max-width: 60rem) {
+    .contact__msg, .contact__card { grid-column: 1 / -1; }
+    .contact__card { margin-top: var(--space-2xl); }
+    .contact__foot { margin-top: var(--space-3xl); }
+    .contact__motto { margin-right: 0; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  const label = btn?.querySelector<HTMLElement>('[data-copy-label]');
+  btn?.addEventListener('click', async () => {
+    const text = btn.dataset.copy!;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; }
+    catch {
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.append(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      ta.remove();
+    }
+    if (status) status.textContent = ok ? '이메일 주소를 복사했습니다.' : '복사하지 못했습니다. 주소를 길게 눌러 직접 복사해 주세요.';
+    if (ok && label) {
+      btn.classList.add('is-done'); label.textContent = '복사됨';
+      setTimeout(() => { btn.classList.remove('is-done'); label.textContent = '이메일 주소 복사'; }, 2400);
+    }
+  });
+  document.querySelector('[data-top]')?.addEventListener('click', () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    document.querySelector<HTMLElement>('.nav__mark')?.focus({ preventScroll: true });
+  });
+</script>

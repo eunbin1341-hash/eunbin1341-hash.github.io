@@ -1,0 +1,18 @@
+---
+// 하나의 아이콘 세트 (직접 그린 1.5px 선 아이콘). 장식용이므로 aria-hidden.
+interface Props { name: 'arrow-right' | 'arrow-up-right' | 'arrow-up' | 'arrow-left' | 'copy' | 'mail' | 'check' | 'menu' | 'close' | 'expand'; class?: string; [key: string]: unknown }
+const { name, class: cls = 'icon', ...rest } = Astro.props;
+const paths: Record<string, string> = {
+  'arrow-right': 'M4 12h15M13 6l6 6-6 6',
+  'arrow-left': 'M20 12H5M11 6l-6 6 6 6',
+  'arrow-up-right': 'M7 17L17 7M8 7h9v9',
+  'arrow-up': 'M12 20V5M6 11l6-6 6 6',
+  copy: 'M9 9h10v10H9zM5 15V5h10',
+  mail: 'M3.5 6.5h17v11h-17zM3.5 7l8.5 6.5L20.5 7',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  menu: 'M4 8h16M4 16h16',
+  close: 'M6 6l12 12M18 6L6 18',
+  expand: 'M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7',
+};
+---
+<svg {...rest} class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>

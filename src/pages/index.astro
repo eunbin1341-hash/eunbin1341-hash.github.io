@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import WorkIndex from '../components/WorkIndex.astro';
+import Explorations from '../components/Explorations.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+import { experiences } from '../data/experience';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.nameKo,
+  alternateName: profile.nameEn,
+  jobTitle: profile.role,
+  email: `mailto:${profile.email}`,
+  description: profile.seo.description,
+  worksFor: undefined,
+  alumniOf: experiences.map((e) => ({ '@type': 'Organization', name: e.company })),
+};
+---
+<Base page="home" jsonLd={jsonLd}>
+  <Hero />
+  <About />
+  <Experience />
+  <WorkIndex />
+  <Explorations />
+  <Contact />
+</Base>

@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { explorations } from '../data/explorations';
+import { u } from '../lib/url';
+---
+<section id="explorations" class="explore" aria-labelledby="explore-title">
+  <div class="container grid">
+    <header class="explore__head" data-reveal>
+      <h2 id="explore-title">불편을 발견하면 직접 만들어 씁니다</h2>
+      <p>일상과 업무의 불편을 발견하고 Claude Code를 활용해 직접 사용할 수 있는 서비스로 구현했습니다.</p>
+    </header>
+    <ul class="explore__list">
+      {explorations.map((x, i) => (
+        <li class:list={['ex', `ex--${x.shape}`]} data-reveal style={`--i:${i}`}>
+          <figure class="ex__shots">
+            {x.images.map((im) => (
+              <img src={u(im.src)} width={im.width} height={im.height} alt={im.alt} loading="lazy" decoding="async" />
+            ))}
+          </figure>
+          <div class="ex__text">
+            <h3 class="ex__title">{x.title}</h3>
+            <p class="ex__sub">{x.sub}</p>
+            <ul class="ex__points">{x.points.map((t) => <li>{t}</li>)}</ul>
+            <p class="ex__stack">{x.stack.join(', ')}</p>
+            {x.url ? (
+              <a class="ex__link link" href={x.url} target="_blank" rel="noopener noreferrer">서비스 열기<Icon name="arrow-up-right" class="icon" /></a>
+            ) : x.urlNote ? (
+              <p class="ex__note">{x.urlNote}</p>
+            ) : null}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .explore { margin-top: var(--section-gap-l); padding-block: var(--section-gap-s); background: var(--color-paper-2); }
+  .explore__head { grid-column: 1 / span 6; display: grid; gap: var(--space-sm); margin-bottom: var(--space-2xl); }
+  .explore__head h2 { font-size: clamp(1.625rem, 1.4vw + 1rem, 2.25rem); line-height: 1.2; }
+  .explore__head p { color: var(--color-ink-2); max-width: 46ch; }
+  .explore__list { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 3fr); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+  .ex { display: grid; gap: var(--space-lg); }
+  .ex__shots { display: grid; gap: var(--space-xs); }
+  .ex--phone .ex__shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ex--phone .ex__shots img { border-radius: 10px; border: 1px solid var(--color-rule); background: var(--color-paper); }
+  .ex--phone .ex__shots img:nth-child(2) { margin-top: var(--space-xl); }
+  .ex--wide .ex__shots img { border-radius: var(--radius-card); border: 1px solid var(--color-rule); background: var(--color-paper); }
+  .ex__text { display: grid; gap: var(--space-xs); }
+  .ex__title { font-size: 1.25rem; letter-spacing: -0.02em; }
+  .ex__sub { font-size: var(--text-sm); color: var(--color-muted); }
+  .ex__points { display: grid; gap: var(--space-2xs); margin-top: var(--space-xs); }
+  .ex__points li { position: relative; padding-left: var(--space-md); font-size: 0.9375rem; color: var(--color-ink-2); line-height: 1.6; }
+  .ex__points li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 6px; height: 1px; background: var(--color-ink-2); }
+  .ex__stack { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
+  .ex__note { font-size: var(--text-sm); color: var(--color-muted); }
+  .ex__link { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 40px; font-size: var(--text-sm); font-weight: 700; justify-self: start; }
+  @media (max-width: 75rem) {
+    .explore__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ex--wide { grid-column: 1 / -1; grid-row: 1; }
+    .ex--wide { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--gap-columns); align-items: start; }
+  }
+  @media (max-width: 60rem) {
+    .explore__head { grid-column: 1 / -1; }
+    .ex--wide { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 40rem) {
+    .explore__list { grid-template-columns: minmax(0, 1fr); }
+    .ex--phone .ex__shots { max-width: 360px; }
+  }
+</style>

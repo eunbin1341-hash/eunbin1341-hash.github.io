@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+import { u } from '../lib/url';
+
+interface Props { page: 'home' | 'work' | 'page' }
+const { page } = Astro.props;
+const links = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'work', label: 'Work' },
+  { id: 'explorations', label: 'Explorations' },
+  { id: 'contact', label: 'Contact' },
+];
+const href = (id: string) => (page === 'home' ? `#${id}` : u(`/#${id}`));
+---
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a class="nav__mark" href={u('/')} aria-label={`${profile.nameKo} 홈`}>
+      <span class="nav__name">{profile.nameKo}</span>
+      <span class="nav__role">{profile.nameEn}</span>
+    </a>
+    <nav class="nav__links" aria-label="주요 섹션">
+      <ul>
+        {links.map((l) => (
+          <li><a href={href(l.id)} data-nav-link={l.id} aria-current={page === 'work' && l.id === 'work' ? 'true' : undefined}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle>
+      <span data-nav-toggle-label>메뉴</span>
+      <Icon name="menu" />
+    </button>
+  </div>
+  <div class="nav__sheet" id="nav-sheet" data-nav-sheet hidden>
+    <ul class="container">
+      {links.map((l) => (
+        <li><a href={href(l.id)} data-nav-close>{l.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: 1px solid transparent; transition: border-color var(--dur-short) var(--ease-out); }
+  .nav.is-scrolled { border-bottom-color: var(--color-rule); }
+  .nav__inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); }
+  .nav__mark { display: inline-flex; align-items: baseline; gap: var(--space-sm); text-decoration: none; color: var(--color-ink); border-radius: var(--radius-card); }
+  .nav__mark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+  .nav__name { font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.02em; }
+  .nav__role { font-size: var(--text-sm); color: var(--color-muted); }
+  .nav__links ul { display: flex; gap: var(--space-xl); }
+  .nav__links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+  .nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-short) var(--ease-out); }
+  .nav__links a:hover { color: var(--color-ink); }
+  .nav__links a[aria-current="true"] { color: var(--color-ink); }
+  .nav__links a[aria-current="true"]::after { transform: scaleX(1); }
+  .nav__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 1px; }
+  .nav__links a:active { opacity: 0.75; }
+  .nav__toggle { display: none; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); margin-right: calc(-1 * var(--space-sm)); background: none; border: 0; color: var(--color-ink); font-size: 0.9375rem; font-weight: 700; cursor: pointer; border-radius: var(--radius-card); }
+  .nav__toggle :global(svg) { width: 20px; height: 20px; }
+  .nav__toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .nav__toggle:active { opacity: 0.75; }
+  .nav__sheet { border-top: 1px solid var(--color-rule); background: var(--color-paper); padding-block: var(--space-md) var(--space-xl); }
+  .nav__sheet a { display: flex; align-items: center; min-height: 56px; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-rule); }
+  .nav__sheet a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  @media (max-width: 60rem) {
+    .nav__links { display: none; }
+    .nav__toggle { display: inline-flex; }
+    .nav__role { display: none; }
+  }
+  @media (min-width: 60.01rem) { .nav__sheet { display: none !important; } }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+  const toggle = nav.querySelector<HTMLButtonElement>('[data-nav-toggle]')!;
+  const label = nav.querySelector<HTMLElement>('[data-nav-toggle-label]')!;
+  const sheet = nav.querySelector<HTMLElement>('[data-nav-sheet]')!;
+
+  const setOpen = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? '닫기' : '메뉴';
+    sheet.hidden = !open;
+  };
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  sheet.querySelectorAll('[data-nav-close]').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { setOpen(false); toggle.focus(); } });
+
+  // 스크롤 시 하단 헤어라인
+  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // 홈: 현재 섹션 표시
+  if (document.body.dataset.page === 'home') {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+    const sections = links.map((l) => document.getElementById(l.dataset.navLink!)).filter(Boolean) as HTMLElement[];
+    const visible = new Map<string, number>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+      let best = '';
+      let max = 0;
+      visible.forEach((r, id) => { if (r > max) { max = r; best = id; } });
+      links.forEach((l) => (l.dataset.navLink === best ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+    }, { rootMargin: '-30% 0px -50% 0px', threshold: [0, 0.01, 0.1, 0.3, 0.6, 1] });
+    sections.forEach((s) => io.observe(s));
+  }
+</script>

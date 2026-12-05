@@ -1,0 +1,39 @@
+---
+// P02 결과: 1회 등록 → 복사 모달 → 그룹별 독립 데이터 (시간은 예시)
+const copies = [
+  { g: '그룹 1', t: '19:10' },
+  { g: '그룹 2', t: '20:40' },
+  { g: '그룹 3', t: '21:25' },
+];
+---
+<div class="dg dg-well cr diagram" role="img" aria-label="원본 일정을 1회 등록하고 복사 모달로 여러 그룹 캘린더에 복사. 복사본은 그룹별 무대 시간이 다른 독립 데이터">
+  <div class="cr__origin">
+    <span class="dg-strong cr__title">대형 시상식 2025</span>
+    <span class="dg-label">공통: 날짜 및 장소</span>
+    <span class="dg-accent dg-strong">1회 등록</span>
+  </div>
+  <div class="cr__mid">
+    <span class="cr__line" aria-hidden="true"></span>
+    <span class="dg-chip dg-chip--accent">복사 모달</span>
+    <span class="dg-label">복사 후 독립 데이터</span>
+  </div>
+  <ul class="cr__copies">
+    {copies.map((c) => (
+      <li><span><span class="dg-strong">{c.g}</span><br /><span class="dg-label">대형 시상식 2025</span></span><span class="num cr__t">{c.t}</span></li>
+    ))}
+    <li class="cr__more dg-label">+ 17개 그룹</li>
+  </ul>
+</div>
+<style>
+  .cr { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 4fr); gap: var(--space-md); align-items: center; }
+  .cr__origin { display: grid; gap: var(--space-2xs); padding: var(--space-lg); background: var(--color-paper); border: 1px solid var(--color-ink); border-radius: var(--radius-card); }
+  .cr__title { font-size: var(--text-md); }
+  .cr__mid { position: relative; display: grid; justify-items: center; gap: var(--space-xs); }
+  .cr__line { position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: var(--color-accent); z-index: 0; }
+  .cr__mid .dg-chip { position: relative; z-index: 1; }
+  .cr__copies { display: grid; gap: var(--space-xs); }
+  .cr__copies li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper); border: 1px solid var(--color-rule); border-left: 0; border-radius: var(--radius-card); font-size: var(--text-xs); }
+  .cr__t { font-size: 1rem; color: var(--color-accent); }
+  .cr__copies li.cr__more { background: none; border: 0; padding-block: 0; }
+  @media (max-width: 40rem) { .cr { grid-template-columns: minmax(0, 1fr); } .cr__line { display: none; } }
+</style>

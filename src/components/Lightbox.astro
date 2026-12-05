@@ -1,0 +1,51 @@
+---
+// 기획서, 시트 캡처 크게 보기 (native <dialog>: 포커스 가두기, Esc 닫기 기본 제공)
+import Icon from './Icon.astro';
+---
+<dialog class="lb" data-lightbox aria-label="이미지 크게 보기">
+  <form method="dialog" class="lb__bar">
+    <p class="lb__cap" data-lb-cap></p>
+    <button class="lb__close" type="submit" autofocus><span>닫기</span><Icon name="close" class="icon" /></button>
+  </form>
+  <div class="lb__stage" data-lb-stage></div>
+</dialog>
+
+<style>
+  .lb { width: min(96vw, 1600px); max-width: none; max-height: 94dvh; padding: 0; border: 0; border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
+  .lb::backdrop { background: color-mix(in oklab, var(--color-ink) 78%, transparent); }
+  .lb[open] { animation: lb-in var(--dur-long) var(--ease-out); }
+  @keyframes lb-in { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .lb[open] { animation: none; } }
+  .lb__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-lg); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
+  .lb__cap { font-size: var(--text-sm); color: var(--color-ink-2); }
+  .lb__close { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); background: none; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); font-weight: 700; font-size: var(--text-sm); color: var(--color-ink); cursor: pointer; }
+  .lb__close:hover { background: var(--color-paper-2); }
+  .lb__close:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .lb__close:active { transform: translateY(1px); }
+  .lb__close :global(svg) { width: 16px; height: 16px; }
+  .lb__stage { padding: var(--space-md); overflow: auto; max-height: calc(94dvh - 70px); }
+  .lb__stage :global(img) { width: 100%; height: auto; }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const stage = dlg?.querySelector<HTMLElement>('[data-lb-stage]');
+  const cap = dlg?.querySelector<HTMLElement>('[data-lb-cap]');
+  let opener: HTMLElement | null = null;
+  document.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (!dlg || !stage || !cap) return;
+      const img = document.createElement('img');
+      opener = b;
+      img.src = b.dataset.zoom!;
+      img.alt = b.dataset.zoomAlt || '';
+      img.width = +(b.dataset.zoomW || 0);
+      img.height = +(b.dataset.zoomH || 0);
+      stage.replaceChildren(img);
+      cap.textContent = b.dataset.zoomAlt || '';
+      dlg.showModal();
+    });
+  });
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg?.addEventListener('close', () => opener?.focus());
+</script>
