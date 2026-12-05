@@ -75,7 +75,7 @@ export const projects: Project[] = [
       {
         id: 'background',
         nav: '배경',
-        heading: '대형 고객사의 27년도 평가 방식 변경에서 시작했습니다',
+        heading: '대형 고객사의 27년도 평가 방식 변경에서\n시작했습니다',
         blocks: [
           { type: 'lead', text: "HR SaaS '클랩'의 성과연계 평가 개선 기능 기획입니다. 대형 고객사 S사와의 미팅에서 27년도에 바뀔 리뷰 및 평가 방식 설명을 듣고 니즈 구체화와 기능 발굴을 맡았습니다." },
           {
@@ -92,7 +92,7 @@ export const projects: Project[] = [
       {
         id: 'problem',
         nav: '문제 정의',
-        heading: '복사 기능이 없어서가 아니라, 목표를 담을 단위가 없었습니다',
+        heading: '복사 기능이 없어서가 아니라,\n목표를 담을 단위가 없었습니다',
         blocks: [
           { type: 'quote', text: '1분기, 2분기에 걸친 목표는 분기별로 여러 번 등록해야 해서 너무 불편합니다. 복사 기능이 있었으면 좋겠어요.', who: 'S사 HR 담당자' },
           { type: 'p', text: 'CSM, AM과의 대화와 고객사 VOC, 미팅에서 같은 니즈가 반복해서 제기됐습니다. 2, 3분기에 걸친 목표는 담당자가 2번 등록해야 했습니다.' },
@@ -111,7 +111,7 @@ export const projects: Project[] = [
       {
         id: 'decision',
         nav: '의사결정',
-        heading: '복사가 아니라, 복사가 필요한 구조를 해결하기로 했습니다',
+        heading: '복사가 아니라,\n복사가 필요한 구조를 해결하기로 했습니다',
         blocks: [
           { type: 'p', text: "가설: 사이클 안에 '목표를 점검하는 구간'을 분리하면 복사가 필요한 상황 자체가 사라지고, 목표 재등록 같은 불편도 함께 해소된다." },
           {
@@ -153,7 +153,7 @@ export const projects: Project[] = [
       {
         id: 'design',
         nav: '설계와 실행',
-        heading: "'회차'라는 개념 하나로 고객사마다 다른 관리 주기를 수용했습니다",
+        heading: "'회차'라는 개념 하나로\n고객사마다 다른 관리 주기를 수용했습니다",
         blocks: [
           {
             type: 'defs',
@@ -179,7 +179,7 @@ export const projects: Project[] = [
       {
         id: 'result',
         nav: '결과',
-        heading: '담당자는 기간을 지정하고 한 번만 입력합니다',
+        heading: '담당자는 기간을 지정하고\n한 번만 입력합니다',
         blocks: [
           { type: 'diagram', key: 'cycle-before-after', caption: '목표 A = 1~3분기에 걸친 "매출 15% 증가". 리뷰 시 기간 내 목표를 자동으로 불러옵니다.' },
           {
@@ -232,7 +232,7 @@ export const projects: Project[] = [
       {
         id: 'background',
         nav: '배경',
-        heading: '서비스는 피벗하는데, 운영할 시스템이 없었습니다',
+        heading: '서비스는 피벗하는데,\n운영할 시스템이 없었습니다',
         blocks: [
           { type: 'lead', text: '앱테크 서비스에서 구독 캘린더 서비스로 피벗이 예정되어 있었습니다. 웹 기반으로 초기 오픈할 서비스에 전용 운영 시스템이 없었고, 카테고리 구조와 운영 정책 같은 내부 기준도 새로 세워야 했습니다.' },
           { type: 'h3', text: '요구사항 정의부터 Figma 설계, 스펙 명세, 개발팀 협의까지 전 사이클 수행' },
@@ -249,7 +249,7 @@ export const projects: Project[] = [
       {
         id: 'problem',
         nav: '문제 정의',
-        heading: '캘린더 50개, 일정 15개씩이면 750건을 손으로 입력해야 했습니다',
+        heading: '캘린더 50개, 일정 15개씩이면\n750건을 손으로 입력해야 했습니다',
         blocks: [
           { type: 'quote', text: '캘린더 1개당 일정 50개면… 이걸 단건으로 하나씩 올려야 하나요?', who: '운영팀 팀원' },
           { type: 'p', text: '1차로 필요한 기능 범위를 모두 기획한 뒤, 2차 개선점을 찾으려고 진행한 운영팀 인터뷰에서 직접 들은 말입니다. 캘린더 하나에 수백 개의 일정이 필요한데 개별 등록 방식으로는 운영 공수가 과도했습니다.' },
@@ -267,7 +267,7 @@ export const projects: Project[] = [
       {
         id: 'decision',
         nav: '의사결정',
-        heading: '일괄 등록 시스템을 설계하고, 기술 검증으로 범위를 다시 잡았습니다',
+        heading: '일괄 등록 시스템을 설계하고,\n기술 검증으로 범위를 다시 잡았습니다',
         blocks: [
           {
             type: 'steps',
@@ -330,7 +330,7 @@ export const projects: Project[] = [
       {
         id: 'design',
         nav: '설계와 실행',
-        heading: '대량 업로드는 오류가 섞일 수 있는 데이터로 다뤘습니다',
+        heading: '대량 업로드는\n오류가 섞일 수 있는 데이터로 다뤘습니다',
         blocks: [
           { type: 'p', text: '업로드한 일정을 바로 공개하지 않고 임시저장 상태로 생성합니다. 운영자가 검수한 뒤 공개로 전환해 잘못된 일정이 노출되는 것을 막습니다.' },
           { type: 'diagram', key: 'upload-flow', caption: '일괄 등록 6단계와 유효성 검증 규칙' },
@@ -339,7 +339,7 @@ export const projects: Project[] = [
       {
         id: 'result',
         nav: '결과',
-        heading: '운영팀의 반복 입력을 줄이고, 신규 서비스 론칭 일정에 맞췄습니다',
+        heading: '운영팀의 반복 입력을 줄이고,\n신규 서비스 론칭 일정에 맞췄습니다',
         blocks: [
           {
             type: 'list',
@@ -392,7 +392,7 @@ export const projects: Project[] = [
       {
         id: 'background',
         nav: '배경',
-        heading: '기획 리뷰가 평균 3번씩 반복되고 있었습니다',
+        heading: '기획 리뷰가\n평균 3번씩 반복되고 있었습니다',
         blocks: [
           { type: 'lead', text: '링커리어 재직 중 기획 리뷰 사이클이 평균 3회 반복되는 패턴을 발견했습니다. 원인을 찾으려고 개발자, 디자이너, QA를 직접 인터뷰했고 직군마다 체크 포인트가 다르다는 것을 확인했습니다.' },
           { type: 'diagram', key: 'review-pipeline', caption: '기획서 작성 → N번째 검수와 수정 발생 → AI 기반 사전 검수로 해결' },
@@ -410,7 +410,7 @@ export const projects: Project[] = [
       {
         id: 'problem',
         nav: '문제 정의',
-        heading: '기획은 할 수 있었지만, 만들어 본 적은 없었습니다',
+        heading: '기획은 할 수 있었지만,\n만들어 본 적은 없었습니다',
         blocks: [
           { type: 'p', text: 'AI를 활용한 첫 서비스 기획이었습니다. 기능을 기획한 경험만 있고 구현 경험은 없었습니다. Claude Code로 기획과 코드 작성을 진행했지만 GitHub와 배포 환경이 낯설었습니다.' },
           {
@@ -427,7 +427,7 @@ export const projects: Project[] = [
       {
         id: 'decision',
         nav: '의사결정',
-        heading: '고쳐 주는 도구가 아니라, 고칠 곳을 짚어 주는 도구로 범위를 정했습니다',
+        heading: '고쳐 주는 도구가 아니라,\n고칠 곳을 짚어 주는 도구로 범위를 정했습니다',
         blocks: [
           {
             type: 'steps',
@@ -453,7 +453,7 @@ export const projects: Project[] = [
       {
         id: 'design',
         nav: '설계와 실행',
-        heading: 'PRD부터 배포까지, 단일 HTML 하나로 완성했습니다',
+        heading: 'PRD부터 배포까지,\n단일 HTML 하나로 완성했습니다',
         blocks: [
           {
             type: 'list',
@@ -481,7 +481,7 @@ export const projects: Project[] = [
       {
         id: 'result',
         nav: '결과',
-        heading: '배포는 끝났고, 다음은 수정과 재검수의 루프입니다',
+        heading: '배포는 끝났고,\n다음은 수정과 재검수의 루프입니다',
         blocks: [
           {
             type: 'list',
