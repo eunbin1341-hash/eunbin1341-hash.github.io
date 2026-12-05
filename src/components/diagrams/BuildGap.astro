@@ -1,0 +1,40 @@
+---
+// P03 문제: 서비스를 만드는 순서 중 어디까지 해 봤고 어디부터 처음인지
+// 근거: 본문 "기능을 기획한 경험만 있고 구현 경험은 없었습니다. Claude Code로 기획과 코드 작성을 진행했지만 GitHub와 배포 환경이 낯설었습니다."
+const groups = [
+  { label: '해 본 일', kind: 'known', steps: [{ t: '기획' }, { t: 'PRD 작성' }] },
+  { label: '처음 해 보는 일', kind: 'new', steps: [{ t: '코드 작성', note: 'Claude Code로 진행' }, { t: 'GitHub', note: '낯선 환경' }, { t: '배포', note: '낯선 환경' }] },
+];
+---
+<div class="dg bg diagram" role="img" aria-label="서비스를 만드는 순서: 기획과 PRD 작성은 해 본 일, 코드 작성과 GitHub, 배포는 처음 해 보는 일. 코드 작성은 Claude Code로 진행했고 GitHub와 배포는 낯선 환경이었음">
+  {groups.map((g) => (
+    <div class:list={['bg__group', `bg__group--${g.kind}`]} style={`--n:${g.steps.length}`}>
+      <p class="bg__label">{g.label}</p>
+      <ol class="bg__steps">
+        {g.steps.map((s) => (
+          <li class="bg__step">
+            <span class="bg__t">{s.t}</span>
+            {s.note && <span class="bg__note">{s.note}</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</div>
+<style>
+  .bg { display: grid; grid-template-columns: 2fr 3fr; gap: var(--space-md); }
+  .bg__group { display: grid; gap: var(--space-sm); align-content: start; }
+  .bg__label { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); padding-bottom: var(--space-xs); border-bottom: 2px solid var(--color-ink); }
+  .bg__group--new .bg__label { color: var(--color-accent-text); border-color: var(--color-accent); }
+  .bg__steps { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--space-sm); }
+  .bg__step { display: grid; align-content: center; gap: var(--space-2xs); min-height: 88px; padding: var(--space-md); border-radius: var(--radius-card); }
+  .bg__group--known .bg__step { background: var(--color-ink); color: var(--color-paper); }
+  .bg__group--new .bg__step { border: 1.5px dashed var(--color-accent); background: var(--color-paper); }
+  .bg__t { font-weight: 700; font-size: var(--text-md); }
+  .bg__note { font-size: var(--text-sm); color: var(--color-ink-2); }
+  @media (max-width: 40rem) {
+    .bg { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+    .bg__steps { grid-template-columns: minmax(0, 1fr); }
+    .bg__step { min-height: 56px; }
+  }
+</style>

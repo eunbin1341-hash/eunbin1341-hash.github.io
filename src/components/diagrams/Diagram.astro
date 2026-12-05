@@ -9,6 +9,7 @@ import CopyStructure from './CopyStructure.astro';
 import CopyResult from './CopyResult.astro';
 import ReviewPipeline from './ReviewPipeline.astro';
 import ReviewLoop from './ReviewLoop.astro';
+import BuildGap from './BuildGap.astro';
 interface Props { k: DiagramKey; compact?: boolean }
 const { k, compact = false } = Astro.props;
 ---
@@ -21,3 +22,4 @@ const { k, compact = false } = Astro.props;
 {k === 'copy-result' && <CopyResult />}
 {k === 'review-pipeline' && <ReviewPipeline />}
 {k === 'review-loop' && <ReviewLoop />}
+{k === 'build-gap' && <BuildGap />}

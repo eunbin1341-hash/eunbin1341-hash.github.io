@@ -29,7 +29,8 @@ export type DiagramKey =
   | 'copy-structure'
   | 'copy-result'
   | 'review-pipeline'
-  | 'review-loop';
+  | 'review-loop'
+  | 'build-gap';
 
 export type KeyResult = { from?: string; value: string; label: string; note?: string };
 
@@ -386,7 +387,6 @@ export const projects: Project[] = [
     ],
     ledger: { label: '기획 리뷰', from: 3, to: 1, fromText: '3회', toText: '1회', note: 'GPT Builder 검수 봇' },
     cover: 'review-pipeline',
-    coverImage: { src: '/images/work/review-result.webp', width: 1400, height: 1072, alt: 'PM Review Studio 리뷰 결과 화면: 논리 구조 78점, 강점과 보완 필요 항목' },
     link: { label: 'PM Review Studio 열기', href: 'https://eunbin1341-hash.github.io/pm-review-studio/' },
     sections: [
       {
@@ -413,14 +413,7 @@ export const projects: Project[] = [
         heading: '기획은 할 수 있었지만,\n만들어 본 적은 없었습니다',
         blocks: [
           { type: 'p', text: 'AI를 활용한 첫 서비스 기획이었습니다. 기능을 기획한 경험만 있고 구현 경험은 없었습니다. Claude Code로 기획과 코드 작성을 진행했지만 GitHub와 배포 환경이 낯설었습니다.' },
-          {
-            type: 'table',
-            head: ['진행 사항', '상태'],
-            rows: [
-              ['기획 및 PRD 작성', '작성 가능'],
-              ['웹사이트 배포 및 만들기', '진행 경험 없음'],
-            ],
-          },
+          { type: 'diagram', key: 'build-gap', caption: '서비스를 만드는 순서 중 기획과 PRD까지는 해 본 일, 코드 작성부터 배포까지는 처음 해 보는 일이었습니다' },
           { type: 'p', text: '웹으로 만들지, 브라우저에 어떻게 배포할지, Gemini나 GPT 같은 AI와 어떤 방식으로 연동할지를 먼저 정하는 것이 중요하다고 판단했습니다.' },
         ],
       },
