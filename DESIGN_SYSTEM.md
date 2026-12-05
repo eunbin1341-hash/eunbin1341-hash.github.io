@@ -37,7 +37,7 @@ OKLCH로 정의, 모든 색은 `src/styles/tokens.css` 토큰을 거칩니다.
 | Display + Body | Pretendard Variable | 한글과 라틴이 한 가족으로 자연스럽게 섞임, 굵기 폭이 넓어 편집형 대비를 만들기 좋음 |
 | Figure (outlier, 1역할) | JetBrains Mono | 숫자, 기간, 수치 변화(3회 → 1회) 전용. 라벨이나 장식에는 쓰지 않음 |
 
-Pretendard 굵기는 400 / 700 / 800 세 가지만 사용합니다. 숫자 전용 JetBrains Mono만 500을 씁니다. 숫자 서체는 숫자 부분에만 적용하고, 뒤에 붙는 한글 단위(회, 건, 개 팀)는 Pretendard로 둡니다.
+굵기는 400(본문) / 600(강조, 라벨, 버튼) / 700(제목) 세 가지만 씁니다. 500은 쓰지 않습니다 (Apple DESIGN.md 기준 점검, 12.05). 숫자 서체는 숫자 부분에만 적용하고, 뒤에 붙는 한글 단위(회, 건, 개 팀)는 Pretendard로 둡니다.
 
 ### Font hierarchy (1440px 기준)
 
@@ -48,7 +48,7 @@ Pretendard 굵기는 400 / 700 / 800 세 가지만 사용합니다. 숫자 전�
 | `--text-section` | clamp(2rem, 3vw, 3rem) | 1.12 | -0.025em | 섹션 h2 |
 | `--text-title` | clamp(1.25rem, 1vw + 0.9rem, 1.625rem) | 1.3 | -0.015em | 항목 제목 h3 |
 | `--text-lead` | clamp(1.125rem, 0.4vw + 1rem, 1.375rem) | 1.6 | 0 | 리드 문장 |
-| `--text-md` | 1rem (본문 최소 16px) | 1.65 | 0 | 본문, 리스트, 표. 15px 이하는 라벨과 캡션에만 |
+| `--text-md` | 1.0625rem (17px, 본문 최소) | 1.6 | 0 | 본문, 리스트, 표. 15px 이하는 라벨과 캡션에만 |
 | `--text-sm` | 0.875rem | 1.5 | 0 | 라벨, 캡션, 메타 |
 
 라벨은 대문자 트래킹을 쓰지 않고 본문 서체 한 단계 작은 크기, 문장형으로 씁니다. 한국어 본문은 `word-break: keep-all`.
@@ -76,12 +76,12 @@ Pretendard 굵기는 400 / 700 / 800 세 가지만 사용합니다. 숫자 전�
 
 | 종류 | 모양 | 상태 |
 | --- | --- | --- |
-| Primary (페이지당 1개) | ink 채움, paper 글자, 높이 48px | hover: accent 채움 / active: 1px 내려감 / focus-visible: 2px accent 링 즉시 |
+| Primary (페이지당 1개) | ink 채움, paper 글자, 높이 48px | hover: accent 채움 / active: 살짝 축소 / focus-visible: 2px accent 링 즉시 |
 | Secondary | 1px ink 테두리, 투명 | hover: paper-2 채움 |
 | Text link | 밑줄 1px, offset 0.16em | hover: accent 색 |
 | 인덱스 행 (Work, Ledger) | 행 전체가 링크 | hover/focus: 번호와 화살표 아이콘이 accent, 미리보기 전환 |
 
-모든 컨트롤에 `:focus-visible` 즉시 표시, 버튼 라벨은 줄바꿈하지 않습니다.
+모든 컨트롤에 `:focus-visible` 즉시 표시, 버튼 라벨은 줄바꿈하지 않습니다. 누름 상태는 `scale(0.97)`로 통일하고, 모든 링크와 버튼의 터치 영역은 44px 이상입니다.
 
 ## 7. Motion principles
 

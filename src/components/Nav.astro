@@ -45,9 +45,9 @@ const href = (id: string) => (page === 'home' ? `#${id}` : u(`/#${id}`));
   .nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: 1px solid transparent; transition: border-color var(--dur-short) var(--ease-out); }
   .nav.is-scrolled { border-bottom-color: var(--color-rule); }
   .nav__inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); }
-  .nav__mark { display: inline-flex; align-items: baseline; gap: var(--space-sm); text-decoration: none; color: var(--color-ink); border-radius: var(--radius-card); }
+  .nav__mark { display: inline-flex; align-items: center; min-height: 44px; gap: var(--space-sm); text-decoration: none; color: var(--color-ink); border-radius: var(--radius-card); }
   .nav__mark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
-  .nav__name { font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.02em; }
+  .nav__name { font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.02em; }
   .nav__role { font-size: var(--text-sm); color: var(--color-muted); }
   .nav__links ul { display: flex; gap: var(--space-xl); }
   .nav__links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; color: var(--color-ink-2); text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
@@ -57,12 +57,12 @@ const href = (id: string) => (page === 'home' ? `#${id}` : u(`/#${id}`));
   .nav__links a[aria-current="true"]::after { transform: scaleX(1); }
   .nav__links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 1px; }
   .nav__links a:active { opacity: 0.75; }
-  .nav__toggle { display: none; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); margin-right: calc(-1 * var(--space-sm)); background: none; border: 0; color: var(--color-ink); font-size: 0.9375rem; font-weight: 700; cursor: pointer; border-radius: var(--radius-card); }
+  .nav__toggle { display: none; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-sm); margin-right: calc(-1 * var(--space-sm)); background: none; border: 0; color: var(--color-ink); font-size: 0.9375rem; font-weight: 600; cursor: pointer; border-radius: var(--radius-card); }
   .nav__toggle :global(svg) { width: 20px; height: 20px; }
   .nav__toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .nav__toggle:active { opacity: 0.75; }
   .nav__sheet { border-top: 1px solid var(--color-rule); background: var(--color-paper); padding-block: var(--space-md) var(--space-xl); }
-  .nav__sheet a { display: flex; align-items: center; min-height: 56px; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-rule); }
+  .nav__sheet a { display: flex; align-items: center; min-height: 56px; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--color-ink); text-decoration: none; border-bottom: 1px solid var(--color-rule); }
   .nav__sheet a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   @media (max-width: 60rem) {
     .nav__links { display: none; }

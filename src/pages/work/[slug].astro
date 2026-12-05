@@ -124,7 +124,7 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-meta { grid-column: 10 / -1; margin-top: var(--space-2xl); align-self: start; display: grid; border-top: 1px solid var(--color-ink); }
   .cs-meta > div { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); font-size: var(--text-sm); }
   .cs-meta dt { color: var(--color-muted); }
-  .cs-meta dd { color: var(--color-ink); font-weight: 700; }
+  .cs-meta dd { color: var(--color-ink); font-weight: 600; }
 
   .cs-krs { grid-column: 1 / -1; margin-top: var(--space-3xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-ink); border-bottom: 1px solid var(--color-rule); }
   .cs-kr { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-sm); padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; }
@@ -134,8 +134,8 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-kr dd { display: flex; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; }
   .cs-kr__from { font-size: 1.125rem; color: var(--color-muted); }
   .cs-kr__arrow { width: 18px; height: 18px; color: var(--color-muted); align-self: center; }
-  .cs-kr__to { font-size: clamp(2rem, 2.6vw, 2.75rem); line-height: 1; color: var(--color-ink); font-weight: 700; letter-spacing: -0.02em; }
-  .cs-kr__to .num { font-weight: 500; letter-spacing: -0.02em; }
+  .cs-kr__to { font-size: clamp(2rem, 2.6vw, 2.75rem); line-height: 1; color: var(--color-ink); font-weight: 600; letter-spacing: -0.02em; }
+  .cs-kr__to .num { font-weight: 400; letter-spacing: -0.02em; }
   .cs-kr:first-child .cs-kr__to { color: var(--color-accent); }
 
   .cs-body { margin-top: var(--space-4xl); }
@@ -144,7 +144,7 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-toc a { display: flex; align-items: center; gap: var(--space-sm); min-height: 36px; font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out); }
   .cs-toc a .num { font-size: 0.75rem; color: var(--color-rule-strong); transition: color var(--dur-short) var(--ease-out); }
   .cs-toc a:hover { color: var(--color-ink); }
-  .cs-toc a[aria-current="true"] { color: var(--color-ink); font-weight: 700; }
+  .cs-toc a[aria-current="true"] { color: var(--color-ink); font-weight: 600; }
   .cs-toc a[aria-current="true"] .num { color: var(--color-accent); }
   .cs-toc a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .cs-toc a:active { opacity: 0.75; }
@@ -165,8 +165,8 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-next__link:active { background: var(--color-paper-3); }
   .cs-next__dir { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
   .cs-next__dir :global(svg) { width: 16px; height: 16px; }
-  .cs-next__t { display: flex; gap: var(--space-md); align-items: baseline; font-size: clamp(1.375rem, 1.4vw + 0.9rem, 2.25rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
-  .cs-next__t .num { font-size: 0.55em; color: var(--color-accent); font-weight: 500; }
+  .cs-next__t { display: flex; gap: var(--space-md); align-items: baseline; font-size: clamp(1.375rem, 1.4vw + 0.9rem, 2.25rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+  .cs-next__t .num { font-size: 0.55em; color: var(--color-accent); font-weight: 400; }
   .cs-next__link:hover .cs-next__t { color: var(--color-ink); }
 
   .cs-foot { margin-top: 0; background: var(--color-night); color: var(--color-night-muted); }

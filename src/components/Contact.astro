@@ -47,15 +47,15 @@ import { profile, closing } from '../data/profile';
   .contact__line:first-of-type { color: var(--color-night-ink); }
   .contact__card { grid-column: 8 / -1; align-self: end; display: grid; gap: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--color-night-ink); }
   .contact__label { font-size: var(--text-sm); color: var(--color-night-muted); }
-  .contact__email { font-size: clamp(1.125rem, 0.9vw + 0.8rem, 1.625rem); font-weight: 800; letter-spacing: -0.02em; color: var(--color-night-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--color-night-rule); white-space: nowrap; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
+  .contact__email { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.125rem, 0.9vw + 0.8rem, 1.625rem); font-weight: 700; letter-spacing: -0.02em; color: var(--color-night-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--color-night-rule); white-space: nowrap; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
   .contact__email:hover { color: var(--color-night-accent); text-decoration-color: currentColor; }
   .contact__email:focus-visible, .cbtn:focus-visible, .contact__top:focus-visible, .contact__phone a:focus-visible { outline: 2px solid var(--color-night-accent); outline-offset: 3px; }
   .contact__email:active { opacity: 0.8; }
   .contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-  .cbtn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-night-rule); border-radius: var(--radius-card); background: transparent; color: var(--color-night-ink); font-size: 0.9375rem; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+  .cbtn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-night-rule); border-radius: var(--radius-card); background: transparent; color: var(--color-night-ink); font-size: 0.9375rem; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
   .cbtn :global(svg) { width: 18px; height: 18px; }
   .cbtn:hover { background: var(--color-night-2); border-color: var(--color-night-muted); }
-  .cbtn:active { transform: translateY(1px); }
+  .cbtn:active { transform: scale(0.97); }
   .cbtn:disabled { opacity: 0.55; cursor: not-allowed; }
   .cbtn.is-done { border-color: var(--color-night-accent); }
   .contact__status { min-height: 1.5em; font-size: var(--text-sm); color: var(--color-night-accent); }
@@ -65,10 +65,10 @@ import { profile, closing } from '../data/profile';
   .contact__foot { grid-column: 1 / -1; margin-top: var(--space-4xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-night-rule); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); font-size: var(--text-sm); color: var(--color-night-muted); }
   .contact__foot strong { color: var(--color-night-ink); }
   .contact__motto { margin-right: auto; }
-  .contact__top { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); background: none; border: 1px solid var(--color-night-rule); border-radius: var(--radius-card); color: var(--color-night-ink); font-size: var(--text-sm); font-weight: 700; cursor: pointer; transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+  .contact__top { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); background: none; border: 1px solid var(--color-night-rule); border-radius: var(--radius-card); color: var(--color-night-ink); font-size: var(--text-sm); font-weight: 600; cursor: pointer; transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
   .contact__top :global(svg) { width: 16px; height: 16px; }
   .contact__top:hover { border-color: var(--color-night-muted); background: var(--color-night-2); }
-  .contact__top:active { transform: translateY(1px); }
+  .contact__top:active { transform: scale(0.97); }
   @media (max-width: 60rem) {
     .contact__msg, .contact__card { grid-column: 1 / -1; }
     .contact__card { margin-top: var(--space-2xl); }

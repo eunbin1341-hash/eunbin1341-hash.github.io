@@ -18,10 +18,10 @@ import Icon from './Icon.astro';
   @media (prefers-reduced-motion: reduce) { .lb[open] { animation: none; } }
   .lb__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) var(--space-md) var(--space-sm) var(--space-lg); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
   .lb__cap { font-size: var(--text-sm); color: var(--color-ink-2); }
-  .lb__close { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); background: none; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); font-weight: 700; font-size: var(--text-sm); color: var(--color-ink); cursor: pointer; }
+  .lb__close { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); background: none; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); font-weight: 600; font-size: var(--text-sm); color: var(--color-ink); cursor: pointer; }
   .lb__close:hover { background: var(--color-paper-2); }
   .lb__close:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-  .lb__close:active { transform: translateY(1px); }
+  .lb__close:active { transform: scale(0.97); }
   .lb__close :global(svg) { width: 16px; height: 16px; }
   .lb__stage { padding: var(--space-md); overflow: auto; max-height: calc(94dvh - 70px); }
   .lb__stage :global(img) { width: 100%; height: auto; }
