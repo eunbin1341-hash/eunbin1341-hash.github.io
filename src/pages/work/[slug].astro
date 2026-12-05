@@ -142,7 +142,7 @@ const tocItems = [...p.sections.map((s) => ({ id: s.id, label: s.nav })), { id: 
   .cs-toc { grid-column: 1 / span 2; }
   .cs-toc ol { position: sticky; top: calc(var(--nav-h) + var(--space-xl)); display: grid; gap: var(--space-2xs); }
   .cs-toc a { display: flex; align-items: center; gap: var(--space-sm); min-height: 36px; font-size: var(--text-sm); color: var(--color-muted); text-decoration: none; border-radius: var(--radius-card); transition: color var(--dur-short) var(--ease-out); }
-  .cs-toc a .num { font-size: 0.75rem; color: var(--color-rule-strong); transition: color var(--dur-short) var(--ease-out); }
+  .cs-toc a .num { font-size: 0.75rem; color: var(--color-muted); transition: color var(--dur-short) var(--ease-out); }
   .cs-toc a:hover { color: var(--color-ink); }
   .cs-toc a[aria-current="true"] { color: var(--color-ink); font-weight: 600; }
   .cs-toc a[aria-current="true"] .num { color: var(--color-accent); }

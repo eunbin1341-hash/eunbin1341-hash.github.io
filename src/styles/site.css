@@ -43,7 +43,7 @@ strong { font-weight: 600; }
   --color-paper: var(--color-night); --color-paper-2: var(--color-night-2); --color-paper-3: var(--color-night-3);
   --color-ink: var(--color-night-ink); --color-ink-2: var(--color-night-ink-2); --color-muted: var(--color-night-muted);
   --color-rule: var(--color-night-rule); --color-rule-strong: var(--color-night-rule-strong);
-  --color-accent: var(--color-night-accent); --color-focus: var(--color-night-accent); --color-accent-soft: var(--color-night-accent-soft); --color-accent-ink: var(--color-night);
+  --color-accent: var(--color-night-accent); --color-accent-text: var(--color-night-accent); --color-focus: var(--color-night-accent); --color-accent-soft: var(--color-night-accent-soft); --color-accent-ink: var(--color-night);
   background: var(--color-paper); color: var(--color-ink); color-scheme: dark;
 }
 .band--dark ::selection { background: var(--color-night-accent); color: var(--color-night); }
@@ -59,7 +59,7 @@ strong { font-weight: 600; }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 .btn--primary { background: var(--color-ink); color: var(--color-paper); }
-.btn--primary:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-text); border-color: var(--color-accent-text); color: var(--color-accent-ink); }
 
 .link { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule-strong); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out); }
 .link:hover { color: var(--color-accent); text-decoration-color: currentColor; }
@@ -91,12 +91,12 @@ strong { font-weight: 600; }
 .dg-scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 .dg-label { font-size: var(--text-sm); color: var(--color-muted); }
 .dg-strong { color: var(--color-ink); font-weight: 600; }
-.dg-accent { color: var(--color-accent); }
+.dg-accent { color: var(--color-accent-text); }
 .dg-chip { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-xs); border-radius: var(--radius-card); background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-xs); white-space: nowrap; }
-.dg-chip--accent { background: var(--color-accent); color: var(--color-accent-ink); }
+.dg-chip--accent { background: var(--color-accent-text); color: var(--color-accent-ink); }
 .dg-chip--ink { background: var(--color-ink); color: var(--color-paper); }
 .dg-badge { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--color-ink); color: var(--color-paper); font-family: var(--font-outlier); font-size: 0.75rem; flex-shrink: 0; }
-.dg-badge--accent { background: var(--color-accent); color: var(--color-accent-ink); }
+.dg-badge--accent { background: var(--color-accent-text); color: var(--color-accent-ink); }
 
 /* 그리드 안의 가로 스크롤 다이어그램이 부모 폭을 밀어내지 않도록 (min-width: auto 방지) */
 .diagram, .b-wide, .dg-scroll { min-width: 0; max-width: 100%; }

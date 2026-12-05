@@ -51,8 +51,8 @@ const rules = [
   .uf__steps::before { content: ""; position: absolute; left: calc(var(--space-md) + 10px); top: var(--space-lg); bottom: var(--space-lg); width: 1px; background: var(--color-rule-strong); }
   .uf__step { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
   .uf__step .dg-badge { grid-row: span 2; }
-  .uf__step.is-key { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
-  .uf__step.is-key .dg-badge { background: var(--color-accent-ink); color: var(--color-accent); }
+  .uf__step.is-key { background: var(--color-accent-text); border-color: var(--color-accent-text); color: var(--color-accent-ink); }
+  .uf__step.is-key .dg-badge { background: var(--color-accent-ink); color: var(--color-accent-text); }
   .uf__step.is-key .uf__t, .uf__step.is-key .uf__d { color: var(--color-accent-ink); }
   .uf__step.is-hold { border-color: var(--color-accent); }
   .uf__t { font-weight: 600; color: var(--color-ink); font-size: var(--text-sm); }
