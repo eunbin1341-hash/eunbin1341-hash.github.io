@@ -52,7 +52,7 @@ import { u } from '../lib/url';
   .ex__sub { font-size: var(--text-sm); color: var(--color-muted); }
   .ex__points { display: grid; gap: var(--space-2xs); margin-top: var(--space-xs); }
   .ex__points li { position: relative; padding-left: var(--space-md); font-size: var(--text-md); color: var(--color-ink-2); line-height: 1.6; }
-  .ex__points li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 6px; height: 1px; background: var(--color-ink-2); }
+  .ex__points li::before { content: ""; position: absolute; left: 0; top: calc(0.8em - 2px); width: 5px; height: 5px; border-radius: 50%; background: var(--color-ink-2); }
   .ex__stack { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
   .ex__note { font-size: var(--text-sm); color: var(--color-muted); }
   .ex__link { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 44px; font-size: var(--text-sm); font-weight: 600; justify-self: start; }
