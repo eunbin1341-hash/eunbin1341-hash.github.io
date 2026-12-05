@@ -20,6 +20,6 @@ const { k, compact = false } = Astro.props;
 {k === 'upload-flow' && <UploadFlow compact={compact} />}
 {k === 'copy-structure' && <CopyStructure />}
 {k === 'copy-result' && <CopyResult />}
-{k === 'review-pipeline' && <ReviewPipeline />}
+{k === 'review-pipeline' && <ReviewPipeline compact={compact} />}
 {k === 'review-loop' && <ReviewLoop />}
 {k === 'build-gap' && <BuildGap />}

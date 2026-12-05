@@ -213,8 +213,8 @@ export const projects: Project[] = [
     slug: 'cms-admin',
     index: '02',
     title: '구독 캘린더 CMS 0→1 기획',
-    category: '신규 서비스 운영 어드민 구축',
-    summary: '신규 서비스의 운영 어드민을 0부터 설계하고, 운영팀의 반복 입력은 줄이면서 잘못된 일정이 노출되지 않는 구조를 만들었습니다.',
+    category: '운영 어드민 1차 구축, 일괄 등록 2차 기획',
+    summary: '신규 서비스의 운영 어드민을 0부터 설계했습니다. 1차 기획을 마친 뒤 운영팀 인터뷰에서 반복 입력 문제를 발견해 일괄 등록을 2차로 기획했고, 전체 기획과 함께 릴리즈했습니다.',
     meta: [
       { label: '소속', value: '링커리어 (Linkareer)' },
       { label: '기간', value: '2025.09 ~ 2026.01' },
@@ -395,7 +395,7 @@ export const projects: Project[] = [
         heading: '기획 리뷰가\n평균 3번씩 반복되고 있었습니다',
         blocks: [
           { type: 'lead', text: '링커리어 재직 중 기획 리뷰 사이클이 평균 3회 반복되는 패턴을 발견했습니다. 원인을 찾으려고 개발자, 디자이너, QA를 직접 인터뷰했고 직군마다 체크 포인트가 다르다는 것을 확인했습니다.' },
-          { type: 'diagram', key: 'review-pipeline', caption: '기획서 작성 → N번째 검수와 수정 발생 → AI 기반 사전 검수로 해결' },
+          { type: 'diagram', key: 'review-pipeline', caption: '기획서 작성 → 검수와 수정 반복 → AI 사전 검수로 해결' },
           {
             type: 'list',
             items: [
